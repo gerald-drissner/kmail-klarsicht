@@ -1,0 +1,1226 @@
+<link href="{{ header.absoluteThemePath }}/style.css" rel="stylesheet" type="text/css" />
+
+{% with header.fromi18n|lower as ks_lh %}
+<div id="ks-header-wrapper" class="ks-wrapper{% if header.isprinting %} ks-printing{% endif %}" dir="{{ header.applicationDir }}" data-lang="{% if 'von' in ks_lh %}de{% else %}en{% endif %}">
+  <div class="ks-card">
+    <div class="ks-accent-bar" aria-hidden="true"></div>
+
+    <!-- Top Row: Subject & Date -->
+    <div class="ks-top-row">
+      <div class="ks-subject" dir="{{ header.subjectDir }}">{{ header.subject|safe }}</div>
+      <div class="ks-date-box" dir="{{ header.applicationDir }}" title="{{ header.date.localelong }}">
+        <svg class="ks-ico ks-ico-date" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.2"/>
+          <path d="M8 4.6V8l2.3 1.4"/>
+        </svg>
+        <span class="ks-date-text">{{ header.date.fancyshort|safe }}</span>
+      </div>
+    </div>
+
+    <!-- Main Row: Avatar (Contact / Gravatar / Face / X-Face) + Address Grid -->
+    <div class="ks-main-row">
+      <div class="ks-avatar-col">
+        <div class="ks-avatar-frame{% if header.Face or header.XFace %} ks-avatar-has-face{% endif %}">
+          {% if header.photourl %}
+          <img src="{{ header.photourl }}" class="ks-avatar-img" alt="" />
+          {% else %}
+          <svg class="ks-avatar-fallback-svg" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="24" r="10.5" fill="currentColor" opacity="0.72"/>
+            <path d="M14 54c1.5-10 9-15.5 18-15.5S48.5 44 50 54" fill="currentColor" opacity="0.58"/>
+          </svg>
+          {% endif %}
+        </div>
+        {% if header.Face %}
+        <span class="ks-avatar-tag" title="{% if 'von' in ks_lh %}Face-Header (48×48 PNG) in E-Mail eingebettet{% else %}Face header (48×48 PNG) embedded in email{% endif %}">Face</span>
+        {% elif header.XFace %}
+        <span class="ks-avatar-tag" title="{% if 'von' in ks_lh %}X-Face-Header (48×48 Bitmap) in E-Mail eingebettet{% else %}X-Face header (48×48 bitmap) embedded in email{% endif %}">X-Face</span>
+        {% endif %}
+      </div>
+
+      <div class="ks-addresses">
+        <!-- From -->
+        <div class="ks-addr-row ks-addr-from">
+          <div class="ks-addr-label">{{ header.fromi18n }}</div>
+          <div class="ks-addr-value" dir="auto">
+            <span class="ks-from-primary">{{ header.from.fullAddress|safe }}</span>
+            {% if header.organization %}
+            <span class="ks-org-chip" title="{% if 'von' in ks_lh %}Organisation{% else %}Organization{% endif %}">{{ header.organization|safe }}</span>
+            {% endif %}
+            {% if header.vcardname %}
+            <a class="ks-vcard-link" href="{{ header.vcardname|safe }}">{{ header.vcardi18n }}</a>
+            {% endif %}
+            {% if header.resentFrom.isSet %}
+            <span class="ks-resent-inline">{{ header.resentFromi18n }} {{ header.resentFrom.fullAddress|safe }}</span>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- To -->
+        {% if header.to.isSet %}
+        <div class="ks-addr-row">
+          <div class="ks-addr-label">{{ header.toi18n }}</div>
+          <div class="ks-addr-value ks-chip-list" dir="auto">{{ header.to.expandableTo|safe }}</div>
+        </div>
+        {% endif %}
+
+        <!-- CC -->
+        {% if header.cc.isSet %}
+        <div class="ks-addr-row">
+          <div class="ks-addr-label">{{ header.cci18n }}</div>
+          <div class="ks-addr-value ks-chip-list" dir="auto">{{ header.cc.expandableCc|safe }}</div>
+        </div>
+        {% endif %}
+
+        <!-- BCC -->
+        {% if header.bcc.isSet %}
+        <div class="ks-addr-row">
+          <div class="ks-addr-label">{{ header.bcci18n }}</div>
+          <div class="ks-addr-value ks-chip-list" dir="auto">{{ header.bcc.fullAddress|safe }}</div>
+        </div>
+        {% endif %}
+
+        <!-- Reply-To -->
+        {% if header.replyTo.isSet %}
+        <div class="ks-addr-row">
+          <div class="ks-addr-label">{{ header.replyToi18n }}</div>
+          <div class="ks-addr-value ks-chip-list" dir="auto">{{ header.replyTo.fullAddress|safe }}</div>
+        </div>
+        {% endif %}
+
+        <!-- Sender (if distinct) -->
+        {% if header.sender.isSet %}
+        <div class="ks-addr-row">
+          <div class="ks-addr-label">{{ header.senderi18n }}</div>
+          <div class="ks-addr-value ks-chip-list" dir="auto">{{ header.sender.fullAddress|safe }}</div>
+        </div>
+        {% endif %}
+
+        <!-- Resent-To -->
+        {% if header.resentTo.isSet %}
+        <div class="ks-addr-row">
+          <div class="ks-addr-label">{{ header.resentToi18n }}</div>
+          <div class="ks-addr-value ks-chip-list" dir="auto">{{ header.resentTo.fullAddress|safe }}</div>
+        </div>
+        {% endif %}
+
+        <!-- Mailing List -->
+        {% if header.listid %}
+        <div class="ks-addr-row">
+          <div class="ks-addr-label">{{ header.listidi18n }}</div>
+          <div class="ks-addr-value" dir="auto"><span class="ks-list-chip">{{ header.listid }}</span></div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Alert Banner if Anti-Spoofing / Virus / Spam Flag fired -->
+    {% if header.XMailMetaSpoof %}
+    <div class="ks-alert-strip ks-alert-warn">
+      <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8 2.2L1.8 13.2h12.4L8 2.2z"/>
+        <path d="M8 6.4v3.2M8 11.4h.01"/>
+      </svg>
+      <span><strong>{% if "von" in ks_lh %}Absender-Check:{% else %}Sender check:{% endif %}</strong> {{ header.XMailMetaSpoof }}</span>
+    </div>
+    {% endif %}
+
+    <!-- Meta & Security Badges Bar -->
+    {% if header.AuthenticationResults or header.ARCAuthenticationResults or header.ReceivedSPF or header.DKIMSignature or header.BIMILocation or header.XDmarcTest or header.Received or header.messageIsSigned or header.messageIsEncrypted or header.OpenPGP or header.Autocrypt or header.XSpamFlag or header.XSpam or header.XSpamScore or header.XSpamLevel or header.XRspamdAction or header.XSpamdBar or header.XForefrontAntispamReport or header.XVirusStatus or header.XMailMetaCountry or header.XMailMetaLocation or header.XMailMetaNetwork or header.XMailMetaTransit or header.XMailMetaTZShort or header.XMailMetaTLSStatus or header.XMailMetaHopsCount or header.XMailMetaProvider or header.XMailMetaClient or header.XMailMetaUnsubscribe or header.DispositionNotificationTo or header.ReturnReceiptTo or header.Importance or header.XPriority or header.AutoSubmitted or header.Precedence or header.ListUnsubscribe or header.ListUnsubscribePost or header.ContentType or header.XPHPOriginatingScript or header.XPHPScript or header.JabberID or header.XJabberID or header.MatrixID or header.XMatrix or header.XGitHubReason or header.XGitLabProject or header.ArchivedAt or header.XHomepage or header.XURL or header.UserAgent or header.XMailer or header.XMailAgent or header.XNewsreader or header.XMimeOLE %}
+    <div class="ks-meta-bar">
+
+      <!-- Group 1: Security, Auth, TLS, Crypto & Spam -->
+      <div class="ks-pills ks-pills-security">
+
+        <!-- SPF -->
+        {% if header.AuthenticationResults %}
+          {% with header.AuthenticationResults|lower as auth %}
+            {% if "spf=pass" in auth %}
+            <span class="ks-pill ks-pill-ok" title="{% if 'von' in ks_lh %}SPF bestanden (Authentication-Results){% else %}SPF passed (Authentication-Results){% endif %}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5"/></svg>
+              SPF
+            </span>
+            {% elif "spf=softfail" in auth %}
+            <span class="ks-pill ks-pill-warn" title="SPF Softfail (Authentication-Results)">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 4.5v4.2M8 11.4h.01"/></svg>
+              SPF ~
+            </span>
+            {% elif "spf=fail" in auth %}
+            <span class="ks-pill ks-pill-err" title="{% if 'von' in ks_lh %}SPF fehlgeschlagen (Authentication-Results){% else %}SPF failed (Authentication-Results){% endif %}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>
+              SPF
+            </span>
+            {% elif "spf=neutral" in auth or "spf=temperror" in auth or "spf=permerror" in auth %}
+            <span class="ks-pill ks-pill-warn" title="{% if 'von' in ks_lh %}SPF neutral / Fehler (Authentication-Results){% else %}SPF neutral / error (Authentication-Results){% endif %}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 4.5v4.2M8 11.4h.01"/></svg>
+              SPF ~
+            </span>
+            {% elif "spf=none" in auth %}
+            <span class="ks-pill ks-pill-muted" title="{% if 'von' in ks_lh %}Kein SPF-Eintrag (Authentication-Results){% else %}No SPF record (Authentication-Results){% endif %}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="5.5"/><path d="M5.5 8h5"/></svg>
+              SPF
+            </span>
+            {% elif header.ReceivedSPF %}
+              {% with header.ReceivedSPF|lower as rspf %}
+                {% if "softfail" in rspf %}
+                <span class="ks-pill ks-pill-warn" title="Received-SPF: Softfail">
+                  <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 4.5v4.2M8 11.4h.01"/></svg>
+                  SPF ~
+                </span>
+                {% elif "permerror" in rspf or "temperror" in rspf or "neutral" in rspf %}
+                <span class="ks-pill ks-pill-warn" title="Received-SPF: {{ header.ReceivedSPF }}">
+                  <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 4.5v4.2M8 11.4h.01"/></svg>
+                  SPF ~
+                </span>
+                {% elif "fail" in rspf %}
+                <span class="ks-pill ks-pill-err" title="Received-SPF: Fail">
+                  <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>
+                  SPF
+                </span>
+                {% elif "pass (" in rspf or "pass;" in rspf or "pass " in rspf or rspf == "pass" %}
+                <span class="ks-pill ks-pill-ok" title="Received-SPF: Pass">
+                  <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5"/></svg>
+                  SPF
+                </span>
+                {% elif "none" in rspf %}
+                <span class="ks-pill ks-pill-muted" title="Received-SPF: None">
+                  <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="5.5"/><path d="M5.5 8h5"/></svg>
+                  SPF
+                </span>
+                {% endif %}
+              {% endwith %}
+            {% endif %}
+          {% endwith %}
+        {% elif header.ReceivedSPF %}
+          {% with header.ReceivedSPF|lower as rspf %}
+            {% if "softfail" in rspf %}
+            <span class="ks-pill ks-pill-warn" title="Received-SPF: Softfail">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 4.5v4.2M8 11.4h.01"/></svg>
+              SPF ~
+            </span>
+            {% elif "permerror" in rspf or "temperror" in rspf or "neutral" in rspf %}
+            <span class="ks-pill ks-pill-warn" title="Received-SPF: {{ header.ReceivedSPF }}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 4.5v4.2M8 11.4h.01"/></svg>
+              SPF ~
+            </span>
+            {% elif "fail" in rspf %}
+            <span class="ks-pill ks-pill-err" title="Received-SPF: Fail">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>
+              SPF
+            </span>
+            {% elif "pass (" in rspf or "pass;" in rspf or "pass " in rspf or rspf == "pass" %}
+            <span class="ks-pill ks-pill-ok" title="Received-SPF: Pass">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5"/></svg>
+              SPF
+            </span>
+            {% elif "none" in rspf %}
+            <span class="ks-pill ks-pill-muted" title="Received-SPF: None">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="5.5"/><path d="M5.5 8h5"/></svg>
+              SPF
+            </span>
+            {% endif %}
+          {% endwith %}
+        {% endif %}
+
+        <!-- DKIM (with key strength / Ed25519 / weak 1024-bit warning!) -->
+        {% if header.AuthenticationResults %}
+          {% with header.AuthenticationResults|lower as auth %}
+            {% if "dkim=pass" in auth %}
+              {% if header.XMailMetaDKIMWeak %}
+              <span class="ks-pill ks-pill-warn" title="{% if 'von' in ks_lh %}DKIM gültig, aber schwacher Schlüssel: {% else %}DKIM valid, but weak key: {% endif %}{{ header.XMailMetaDKIMInfo }}">
+                <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 4.5v4.2M8 11.4h.01"/></svg>
+                {% if "von" in ks_lh %}DKIM (schwach){% else %}DKIM (weak){% endif %}
+              </span>
+              {% else %}
+              <span class="ks-pill ks-pill-ok" title="{% if 'von' in ks_lh %}DKIM-Signatur gültig{% else %}Valid DKIM signature{% endif %}{% if header.XMailMetaDKIMInfo %} · {{ header.XMailMetaDKIMInfo }}{% endif %}">
+                <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5"/></svg>
+                DKIM{% if header.XMailMetaDKIMInfo and "Ed25519" in header.XMailMetaDKIMInfo %} · Ed25519{% endif %}
+              </span>
+              {% endif %}
+            {% elif "dkim=fail" in auth %}
+            <span class="ks-pill ks-pill-err" title="{% if 'von' in ks_lh %}DKIM-Signatur ungültig{% else %}Invalid DKIM signature{% endif %}{% if header.XMailMetaDKIMInfo %} · {{ header.XMailMetaDKIMInfo }}{% endif %}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>
+              DKIM
+            </span>
+            {% elif "dkim=neutral" in auth or "dkim=temperror" in auth or "dkim=permerror" in auth or "dkim=policy" in auth %}
+            <span class="ks-pill ks-pill-warn" title="{% if 'von' in ks_lh %}DKIM neutral / Fehler{% else %}DKIM neutral / error{% endif %}{% if header.XMailMetaDKIMInfo %} · {{ header.XMailMetaDKIMInfo }}{% endif %}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 4.5v4.2M8 11.4h.01"/></svg>
+              DKIM ~
+            </span>
+            {% elif "dkim=none" in auth %}
+            <span class="ks-pill ks-pill-muted" title="{% if 'von' in ks_lh %}Keine DKIM-Signatur (Authentication-Results){% else %}No DKIM signature (Authentication-Results){% endif %}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="5.5"/><path d="M5.5 8h5"/></svg>
+              DKIM
+            </span>
+            {% elif header.DKIMSignature %}
+            <span class="ks-pill ks-pill-info" title="{% if 'von' in ks_lh %}DKIM-Signatur vorhanden (nicht im Header vom Empfangsserver geprüft){% else %}DKIM signature present (not verified in header by receiving server){% endif %}{% if header.XMailMetaDKIMInfo %} · {{ header.XMailMetaDKIMInfo }}{% endif %}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 2.5l2 2L6 12H4v-2l7.5-7.5z"/></svg>
+              DKIM sig
+            </span>
+            {% endif %}
+          {% endwith %}
+        {% elif header.DKIMSignature %}
+          {% if header.XMailMetaDKIMWeak %}
+          <span class="ks-pill ks-pill-warn" title="{% if 'von' in ks_lh %}DKIM-Signatur mit schwachem Schlüssel: {% else %}DKIM signature with weak key: {% endif %}{{ header.XMailMetaDKIMInfo }}">
+            <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 4.5v4.2M8 11.4h.01"/></svg>
+            {% if "von" in ks_lh %}DKIM sig (schwach){% else %}DKIM sig (weak){% endif %}
+          </span>
+          {% else %}
+          <span class="ks-pill ks-pill-info" title="{% if 'von' in ks_lh %}DKIM-Signatur vorhanden (nicht im Header vom Empfangsserver geprüft){% else %}DKIM signature present (not verified in header by receiving server){% endif %}{% if header.XMailMetaDKIMInfo %} · {{ header.XMailMetaDKIMInfo }}{% endif %}">
+            <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 2.5l2 2L6 12H4v-2l7.5-7.5z"/></svg>
+            DKIM sig
+          </span>
+          {% endif %}
+        {% endif %}
+
+        <!-- DMARC (from Authentication-Results, fallback to X-Dmarc-Test e.g. ALL-INKL/KAS) -->
+        {% if header.AuthenticationResults %}
+          {% with header.AuthenticationResults|lower as auth %}
+            {% if "dmarc=pass" in auth or "dmarc=bestguesspass" in auth %}
+            <span class="ks-pill ks-pill-ok" title="{% if 'von' in ks_lh %}DMARC bestanden (Authentication-Results){% else %}DMARC passed (Authentication-Results){% endif %}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5"/></svg>
+              DMARC
+            </span>
+            {% elif "dmarc=fail" in auth %}
+            <span class="ks-pill ks-pill-err" title="{% if 'von' in ks_lh %}DMARC fehlgeschlagen (Authentication-Results){% else %}DMARC failed (Authentication-Results){% endif %}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>
+              DMARC
+            </span>
+            {% elif "dmarc=temperror" in auth or "dmarc=permerror" in auth %}
+            <span class="ks-pill ks-pill-warn" title="{% if 'von' in ks_lh %}DMARC Fehler (Authentication-Results){% else %}DMARC error (Authentication-Results){% endif %}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 4.5v4.2M8 11.4h.01"/></svg>
+              DMARC ~
+            </span>
+            {% elif "dmarc=none" in auth %}
+            <span class="ks-pill ks-pill-muted" title="{% if 'von' in ks_lh %}Keine DMARC-Richtlinie (Authentication-Results){% else %}No DMARC policy (Authentication-Results){% endif %}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="5.5"/><path d="M5.5 8h5"/></svg>
+              DMARC
+            </span>
+            {% elif header.XDmarcTest %}
+              {% with header.XDmarcTest|lower as xd %}
+                {% if "allow" in xd or "pass" in xd %}
+                <span class="ks-pill ks-pill-ok" title="{% if 'von' in ks_lh %}DMARC bestanden{% else %}DMARC passed{% endif %} (X-Dmarc-Test: {{ header.XDmarcTest }})">
+                  <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5"/></svg>
+                  DMARC
+                </span>
+                {% elif "reject" in xd or "fail" in xd %}
+                <span class="ks-pill ks-pill-err" title="{% if 'von' in ks_lh %}DMARC fehlgeschlagen{% else %}DMARC failed{% endif %} (X-Dmarc-Test: {{ header.XDmarcTest }})">
+                  <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>
+                  DMARC
+                </span>
+                {% elif "quarantine" in xd %}
+                <span class="ks-pill ks-pill-warn" title="{% if 'von' in ks_lh %}DMARC Quarantäne{% else %}DMARC quarantine{% endif %} (X-Dmarc-Test: {{ header.XDmarcTest }})">
+                  <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 4.5v4.2M8 11.4h.01"/></svg>
+                  DMARC ~
+                </span>
+                {% elif "none" in xd %}
+                <span class="ks-pill ks-pill-muted" title="{% if 'von' in ks_lh %}Keine DMARC-Richtlinie{% else %}No DMARC policy{% endif %} (X-Dmarc-Test: {{ header.XDmarcTest }})">
+                  <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="5.5"/><path d="M5.5 8h5"/></svg>
+                  DMARC
+                </span>
+                {% endif %}
+              {% endwith %}
+            {% endif %}
+          {% endwith %}
+        {% elif header.XDmarcTest %}
+          {% with header.XDmarcTest|lower as xd %}
+            {% if "allow" in xd or "pass" in xd %}
+            <span class="ks-pill ks-pill-ok" title="{% if 'von' in ks_lh %}DMARC bestanden{% else %}DMARC passed{% endif %} (X-Dmarc-Test: {{ header.XDmarcTest }})">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5"/></svg>
+              DMARC
+            </span>
+            {% elif "reject" in xd or "fail" in xd %}
+            <span class="ks-pill ks-pill-err" title="{% if 'von' in ks_lh %}DMARC fehlgeschlagen{% else %}DMARC failed{% endif %} (X-Dmarc-Test: {{ header.XDmarcTest }})">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>
+              DMARC
+            </span>
+            {% elif "quarantine" in xd %}
+            <span class="ks-pill ks-pill-warn" title="{% if 'von' in ks_lh %}DMARC Quarantäne{% else %}DMARC quarantine{% endif %} (X-Dmarc-Test: {{ header.XDmarcTest }})">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 4.5v4.2M8 11.4h.01"/></svg>
+              DMARC ~
+            </span>
+            {% elif "none" in xd %}
+            <span class="ks-pill ks-pill-muted" title="{% if 'von' in ks_lh %}Keine DMARC-Richtlinie{% else %}No DMARC policy{% endif %} (X-Dmarc-Test: {{ header.XDmarcTest }})">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="5.5"/><path d="M5.5 8h5"/></svg>
+              DMARC
+            </span>
+            {% endif %}
+          {% endwith %}
+        {% endif %}
+
+        <!-- ARC (leading space/semicolon prevents matching 'dmarc=') -->
+        {% if header.AuthenticationResults %}
+          {% with header.AuthenticationResults|lower as auth %}
+            {% if " arc=pass" in auth or ";arc=pass" in auth %}
+            <span class="ks-pill ks-pill-ok" title="{% if 'von' in ks_lh %}ARC-Kette gültig (Authentication-Results){% else %}ARC chain valid (Authentication-Results){% endif %}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5"/></svg>
+              ARC
+            </span>
+            {% elif " arc=fail" in auth or ";arc=fail" in auth %}
+            <span class="ks-pill ks-pill-err" title="{% if 'von' in ks_lh %}ARC-Kette ungültig (Authentication-Results){% else %}ARC chain invalid (Authentication-Results){% endif %}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>
+              ARC
+            </span>
+            {% endif %}
+          {% endwith %}
+        {% elif header.ARCAuthenticationResults %}
+          {% with header.ARCAuthenticationResults|lower as arc %}
+            {% if " arc=pass" in arc or ";arc=pass" in arc %}
+            <span class="ks-pill ks-pill-ok" title="ARC-Authentication-Results: Pass">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5"/></svg>
+              ARC
+            </span>
+            {% elif " arc=fail" in arc or ";arc=fail" in arc %}
+            <span class="ks-pill ks-pill-err" title="ARC-Authentication-Results: Fail">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>
+              ARC
+            </span>
+            {% endif %}
+          {% endwith %}
+        {% endif %}
+
+        <!-- BIMI (Brand Indicators for Message Identification) -->
+        {% if header.BIMILocation %}
+        <span class="ks-pill ks-pill-info" title="{% if 'von' in ks_lh %}BIMI Marken-Verifizierung: {% else %}BIMI brand indicator: {% endif %}{{ header.BIMILocation }}">
+          <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2l1.8 3.6 4 .6-2.9 2.8.7 4L8 11.1 4.4 13l.7-4-2.9-2.8 4-.6L8 2z"/></svg>
+          BIMI
+        </span>
+        {% elif header.AuthenticationResults %}
+          {% with header.AuthenticationResults|lower as auth %}
+            {% if "bimi=pass" in auth %}
+            <span class="ks-pill ks-pill-ok" title="{% if 'von' in ks_lh %}BIMI bestanden (Authentication-Results){% else %}BIMI passed (Authentication-Results){% endif %}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2l1.8 3.6 4 .6-2.9 2.8.7 4L8 11.1 4.4 13l.7-4-2.9-2.8 4-.6L8 2z"/></svg>
+              BIMI
+            </span>
+            {% endif %}
+          {% endwith %}
+        {% endif %}
+
+        <!-- Transport TLS (full-chain PQ / plain-hop check via kmail-mailmeta.py + topmost Received fallback) -->
+        {% if header.XMailMetaTLSStatus == "plain" %}
+        <span class="ks-pill ks-pill-warn" title="{% if 'von' in ks_lh %}Transport-Krypto: {% else %}Transport crypto: {% endif %}{{ header.XMailMetaTLS }}">
+          <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 4.6-1.3"/></svg>
+          {% if "von" in ks_lh %}Hop ohne TLS{% else %}Plaintext hop{% endif %}
+        </span>
+        {% elif header.XMailMetaTLSStatus == "weak" %}
+        <span class="ks-pill ks-pill-warn" title="{% if 'von' in ks_lh %}Transport-Krypto: {% else %}Transport crypto: {% endif %}{{ header.XMailMetaTLS }}">
+          <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"/></svg>
+          {% if "von" in ks_lh %}TLS alt{% else %}Legacy TLS{% endif %}
+        </span>
+        {% elif header.XMailMetaTLSStatus == "pq" %}
+        <span class="ks-pill ks-pill-teal" title="{% if 'von' in ks_lh %}Transport-Krypto: {% else %}Transport crypto: {% endif %}{{ header.XMailMetaTLS }}">
+          <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"/></svg>
+          TLS 1.3 · PQ
+        </span>
+        {% elif header.Received %}
+          {% with header.Received|lower as recv %}
+            {% if "mlkem" in recv or "kyber" in recv %}
+            <span class="ks-pill ks-pill-teal" title="{% if 'von' in ks_lh %}Post-Quanten-Transportverschlüsselung (TLS 1.3 + ML-KEM/Kyber){% else %}Post-quantum transport encryption (TLS 1.3 + ML-KEM/Kyber){% endif %}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"/></svg>
+              TLS 1.3 · PQ
+            </span>
+            {% elif "tls1_3" in recv or "tlsv1.3" in recv or "tls1.3" in recv or "tls 1.3" in recv %}
+            <span class="ks-pill ks-pill-teal" title="Transportverschlüsselung{% if header.XMailMetaTLS %}: {{ header.XMailMetaTLS }}{% else %} (letzter Hop): TLS 1.3{% endif %}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"/></svg>
+              TLS 1.3
+            </span>
+            {% elif "tls1_2" in recv or "tlsv1.2" in recv or "tls1.2" in recv or "tls 1.2" in recv %}
+            <span class="ks-pill ks-pill-teal" title="Transportverschlüsselung{% if header.XMailMetaTLS %}: {{ header.XMailMetaTLS }}{% else %} (letzter Hop): TLS 1.2{% endif %}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"/></svg>
+              TLS 1.2
+            </span>
+            {% elif "tls1_0" in recv or "tlsv1.0" in recv or "tls1.0" in recv or "tls1_1" in recv or "tlsv1.1" in recv or "tls1.1" in recv %}
+            <span class="ks-pill ks-pill-warn" title="{% if 'von' in ks_lh %}Veraltete Transportverschlüsselung (TLS 1.0/1.1) beim letzten Hop{% else %}Obsolete transport encryption (TLS 1.0/1.1) on last hop{% endif %}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"/></svg>
+              {% if "von" in ks_lh %}TLS alt{% else %}Legacy TLS{% endif %}
+            </span>
+            {% elif "esmtps" in recv or "smtps" in recv or "lmtps" in recv or "tls" in recv or "ssl" in recv %}
+            <span class="ks-pill ks-pill-teal" title="Transportverschlüsselt{% if header.XMailMetaTLS %}: {{ header.XMailMetaTLS }}{% else %} (TLS/SMTPS beim letzten Hop){% endif %}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"/></svg>
+              TLS
+            </span>
+            {% elif "with esmtp " in recv or "with smtp " in recv %}
+            <span class="ks-pill ks-pill-warn" title="{% if 'von' in ks_lh %}Letzter Mailserver-Hop laut Received-Header ohne TLS{% else %}Last mail server hop was unencrypted (no TLS){% endif %}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 4.6-1.3"/></svg>
+              {% if "von" in ks_lh %}Kein TLS{% else %}No TLS{% endif %}
+            </span>
+            {% endif %}
+          {% endwith %}
+        {% endif %}
+
+        <!-- End-to-End Crypto (S/MIME vs OpenPGP + Hash Algorithm from Content-Type) -->
+        {% if header.messageIsSigned %}
+          {% if header.ContentType %}
+            {% with header.ContentType|lower as sigct %}
+            <span class="ks-pill ks-pill-ok" title="{% if 'von' in ks_lh %}Kryptografisch signiert{% else %}Cryptographically signed{% endif %} ({{ header.ContentType }})">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2l5 2v4c0 3.2-2.1 5.3-5 6-2.9-.7-5-2.8-5-6V4l5-2z"/><path d="M5.8 8.2l1.6 1.6 3-3.2"/></svg>
+              {% if "pkcs7" in sigct %}S/MIME{% if "sha512" in sigct or "sha-512" in sigct %} · SHA-512{% elif "sha384" in sigct or "sha-384" in sigct %} · SHA-384{% elif "sha256" in sigct or "sha-256" in sigct %} · SHA-256{% elif "sha1" in sigct or "sha-1" in sigct %} · SHA-1{% endif %}{% elif "pgp-signature" in sigct %}OpenPGP{% if "sha512" in sigct or "sha-512" in sigct %} · SHA-512{% elif "sha384" in sigct or "sha-384" in sigct %} · SHA-384{% elif "sha256" in sigct or "sha-256" in sigct %} · SHA-256{% endif %}{% elif "text/plain" in sigct %}PGP Inline{% else %}{% if "von" in ks_lh %}Signiert{% else %}Signed{% endif %}{% endif %}
+            </span>
+            {% endwith %}
+          {% else %}
+          <span class="ks-pill ks-pill-ok" title="{% if 'von' in ks_lh %}Nachricht ist kryptografisch signiert{% else %}Message is cryptographically signed{% endif %}">
+            <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2l5 2v4c0 3.2-2.1 5.3-5 6-2.9-.7-5-2.8-5-6V4l5-2z"/><path d="M5.8 8.2l1.6 1.6 3-3.2"/></svg>
+            {% if "von" in ks_lh %}Signiert{% else %}Signed{% endif %}
+          </span>
+          {% endif %}
+        {% endif %}
+        {% if header.messageIsEncrypted %}
+          {% if header.ContentType %}
+            {% with header.ContentType|lower as encct %}
+            <span class="ks-pill ks-pill-ok" title="{% if 'von' in ks_lh %}Ende-zu-Ende verschlüsselt{% else %}End-to-end encrypted{% endif %} ({{ header.ContentType }})">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"/><circle cx="8" cy="10.2" r="0.9" fill="currentColor" stroke="none"/></svg>
+              {% if "pkcs7" in encct %}{% if "von" in ks_lh %}S/MIME verschl.{% else %}S/MIME enc.{% endif %}{% elif "pgp" in encct %}{% if "von" in ks_lh %}OpenPGP verschl.{% else %}OpenPGP enc.{% endif %}{% else %}{% if "von" in ks_lh %}Verschlüsselt{% else %}Encrypted{% endif %}{% endif %}
+            </span>
+            {% endwith %}
+          {% else %}
+          <span class="ks-pill ks-pill-ok" title="{% if 'von' in ks_lh %}Nachricht ist Ende-zu-Ende verschlüsselt{% else %}Message is end-to-end encrypted{% endif %}">
+            <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"/><circle cx="8" cy="10.2" r="0.9" fill="currentColor" stroke="none"/></svg>
+            {% if "von" in ks_lh %}Verschlüsselt{% else %}Encrypted{% endif %}
+          </span>
+          {% endif %}
+        {% endif %}
+        {% if header.OpenPGP or header.Autocrypt %}
+        <span class="ks-pill ks-pill-info" title="{% if header.OpenPGP %}OpenPGP-Header vorhanden{% else %}Autocrypt-Schlüssel im Header eingebettet{% endif %}">
+          <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.8" cy="8" r="2.8"/><path d="M8.6 8h5.4M12 8v2.2M10.2 8v1.6"/></svg>
+          {% if header.Autocrypt %}Autocrypt{% else %}OpenPGP{% endif %}
+        </span>
+        {% endif %}
+
+        <!-- Spam & Virus Header Evaluation (SpamAssassin / Rspamd / Microsoft EOP / ClamAV) -->
+        {% if header.XVirusStatus %}
+          {% with header.XVirusStatus|lower as vstat %}
+            {% if "infected" in vstat or "virus" in vstat or "yes" in vstat %}
+            <span class="ks-pill ks-pill-err" title="Viren-Status: {{ header.XVirusStatus }}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 2h5.6L14 5.2v5.6L10.8 14H5.2L2 10.8V5.2L5.2 2z"/><path d="M8 5.2v3.3M8 10.8h.01"/></svg>
+              VIRUS
+            </span>
+            {% endif %}
+          {% endwith %}
+        {% endif %}
+
+        {% if header.XSpamFlag %}
+          {% with header.XSpamFlag|lower as sflag %}
+            {% if "yes" in sflag %}
+            <span class="ks-pill ks-pill-err" title="X-Spam-Flag: {{ header.XSpamFlag }}{% if header.XSpamScore %} (Score: {{ header.XSpamScore }}){% endif %}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 2h5.6L14 5.2v5.6L10.8 14H5.2L2 10.8V5.2L5.2 2z"/><path d="M8 5.2v3.3M8 10.8h.01"/></svg>
+              SPAM{% if header.XSpamScore %} ({{ header.XSpamScore }}){% endif %}
+            </span>
+            {% elif header.XSpamLevel and "***" in header.XSpamLevel %}
+            <span class="ks-pill ks-pill-warn" title="Erhöhter Spam-Score ({{ header.XSpamLevel }}{% if header.XSpamScore %} / {{ header.XSpamScore }}{% endif %})">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.2L1.8 13.2h12.4L8 2.2z"/><path d="M8 6.4v3.2M8 11.4h.01"/></svg>
+              {% if "von" in ks_lh %}Spam-Verdacht{% else %}Spam suspect{% endif %}{% if header.XSpamScore %} ({{ header.XSpamScore }}){% endif %}
+            </span>
+            {% elif header.XSpamScore %}
+            <span class="ks-pill ks-pill-muted" title="SpamAssassin-Score: {{ header.XSpamScore }}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3h11l-4.2 5v4.3l-2.6 1.2V8L2.5 3z"/></svg>
+              Spam: {{ header.XSpamScore }}
+            </span>
+            {% endif %}
+          {% endwith %}
+        {% elif header.XSpam %}
+          {% with header.XSpam|lower as xsp %}
+            {% if "yes" in xsp %}
+            <span class="ks-pill ks-pill-err" title="X-Spam: {{ header.XSpam }}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 2h5.6L14 5.2v5.6L10.8 14H5.2L2 10.8V5.2L5.2 2z"/><path d="M8 5.2v3.3M8 10.8h.01"/></svg>
+              SPAM
+            </span>
+            {% endif %}
+          {% endwith %}
+        {% elif header.XRspamdAction %}
+          {% with header.XRspamdAction|lower as rsp %}
+            {% if "reject" in rsp or "rewrite" in rsp or "add header" in rsp %}
+            <span class="ks-pill ks-pill-err" title="Rspamd-Aktion: {{ header.XRspamdAction }}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 2h5.6L14 5.2v5.6L10.8 14H5.2L2 10.8V5.2L5.2 2z"/><path d="M8 5.2v3.3M8 10.8h.01"/></svg>
+              SPAM ({{ header.XRspamdAction }})
+            </span>
+            {% elif "greylist" in rsp %}
+            <span class="ks-pill ks-pill-warn" title="Rspamd: Greylisting aktiv">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3h11l-4.2 5v4.3l-2.6 1.2V8L2.5 3z"/></svg>
+              Greylist
+            </span>
+            {% endif %}
+          {% endwith %}
+        {% elif header.XForefrontAntispamReport %}
+          {% with header.XForefrontAntispamReport|lower as ffa %}
+            {% if "sfv:spm" in ffa %}
+            <span class="ks-pill ks-pill-err" title="Microsoft Antispam: als Spam eingestuft">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 2h5.6L14 5.2v5.6L10.8 14H5.2L2 10.8V5.2L5.2 2z"/><path d="M8 5.2v3.3M8 10.8h.01"/></svg>
+              SPAM (M365)
+            </span>
+            {% elif "sfv:bulk" in ffa %}
+            <span class="ks-pill ks-pill-warn" title="Microsoft Antispam: {% if "von" in ks_lh %}Massenmail{% else %}Bulk mail{% endif %}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3h11l-4.2 5v4.3l-2.6 1.2V8L2.5 3z"/></svg>
+              {% if "von" in ks_lh %}Massenmail{% else %}Bulk mail{% endif %}
+            </span>
+            {% endif %}
+          {% endwith %}
+        {% elif header.XSpamLevel and "***" in header.XSpamLevel %}
+          <span class="ks-pill ks-pill-warn" title="X-Spam-Level: {{ header.XSpamLevel }}">
+            <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.2L1.8 13.2h12.4L8 2.2z"/><path d="M8 6.4v3.2M8 11.4h.01"/></svg>
+            {% if "von" in ks_lh %}Spam-Verdacht{% else %}Spam suspect{% endif %}
+          </span>
+        {% elif header.XSpamScore %}
+          <span class="ks-pill ks-pill-muted" title="X-Spam-Score: {{ header.XSpamScore }}">
+            <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3h11l-4.2 5v4.3l-2.6 1.2V8L2.5 3z"/></svg>
+            Spam: {{ header.XSpamScore }}
+          </span>
+        {% endif %}
+
+        <!-- Origin Country / Location (from kmail-mailmeta.py) -->
+        {% if header.XMailMetaLocation or header.XMailMetaCountry %}
+        <span class="ks-pill ks-pill-info" title="Origin: {% if header.XMailMetaOrigin %}{{ header.XMailMetaOrigin }}{% else %}{{ header.XMailMetaCountry }}{% endif %}{% if header.XMailMetaOriginIP %} [{{ header.XMailMetaOriginIP }}]{% endif %}">
+          {% if header.XMailMetaFlag %}<span class="ks-flag" aria-hidden="true">{{ header.XMailMetaFlag }}</span>{% else %}<svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M2.2 8h11.6M8 2a9 9 0 0 1 0 12M8 2a9 9 0 0 0 0 12"/></svg>{% endif %}
+          <span class="ks-pill-ellipsis">{% if header.XMailMetaLocation %}{{ header.XMailMetaLocation }}{% else %}{{ header.XMailMetaCountry }}{% endif %}</span>
+        </span>
+        {% endif %}
+
+        <!-- Network / VPN / Tor / Proxy / Abuser / Cloud / Mobile / ISP (with specific icons!) -->
+        {% if header.XMailMetaNetwork %}
+          {% if header.XMailMetaRisk == "tor" or header.XMailMetaRisk == "abuser" %}
+          <span class="ks-pill ks-pill-err" title="{% if 'von' in ks_lh %}Netzwerk-Typ (Origin-IP): {% else %}Network type (origin IP): {% endif %}{{ header.XMailMetaNetwork }}">
+            <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.2L1.8 13.2h12.4L8 2.2z"/><path d="M8 6.4v3.2M8 11.4h.01"/></svg>
+            {{ header.XMailMetaNetwork }}
+          </span>
+          {% elif header.XMailMetaRisk == "vpn" or header.XMailMetaRisk == "proxy" %}
+          <span class="ks-pill ks-pill-warn" title="{% if 'von' in ks_lh %}Netzwerk-Typ (Origin-IP): {% else %}Network type (origin IP): {% endif %}{{ header.XMailMetaNetwork }}">
+            <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2l5 2v4c0 3.2-2.1 5.3-5 6-2.9-.7-5-2.8-5-6V4l5-2z"/></svg>
+            {{ header.XMailMetaNetwork }}
+          </span>
+          {% else %}
+            {% with header.XMailMetaNetwork|lower as netl %}
+            <span class="ks-pill ks-pill-net" title="{% if 'von' in ks_lh %}Netzwerk-Typ (Origin-IP): {% else %}Network type (origin IP): {% endif %}{{ header.XMailMetaNetwork }}{% if header.XMailMetaASN %} ({{ header.XMailMetaASN }}){% endif %}">
+              {% if "cloud" in netl or "hosting" in netl %}
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.2h7.1a2.7 2.7 0 0 0 .5-5.3A3.9 3.9 0 0 0 4.6 5.9a2.6 2.6 0 0 0-.1 6.3z"/></svg>
+              {% elif "mobil" in netl or "mobile" in netl %}
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 12.5v-2M6.3 12.5v-4.2M9.7 12.5v-6.5M13 12.5v-9"/></svg>
+              {% elif "isp" in netl or "privat" in netl or "festnetz" in netl or "residential" in netl %}
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5L8 2.8l5.5 4.7M4.2 6.8v6h7.6v-6"/></svg>
+              {% elif "uni" in netl or "forschung" in netl or "education" in netl or "research" in netl %}
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1.8 6.5L8 3.5l6.2 3L8 9.5 1.8 6.5z"/><path d="M4.2 7.8v3.2c0 1 1.7 1.8 3.8 1.8s3.8-.8 3.8-1.8V7.8"/></svg>
+              {% else %}
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2.5" width="10" height="11" rx="1.2"/><path d="M6 5.5h1M9 5.5h1M6 8.5h1M9 8.5h1M7 13.5V11h2v2.5"/></svg>
+              {% endif %}
+              {{ header.XMailMetaNetwork }}
+            </span>
+            {% endwith %}
+          {% endif %}
+        {% endif %}
+
+        <!-- Delivery Transit Time (from kmail-mailmeta.py) -->
+        {% if header.XMailMetaTransit %}
+          {% if header.XMailMetaTransitStatus == "delayed" or header.XMailMetaTransitStatus == "skew" or header.XMailMetaTransitStatus == "slow" %}
+          <span class="ks-pill ks-pill-warn" title="{% if 'von' in ks_lh %}Zustelldauer (Date → Empfangsserver): {% else %}Delivery transit time (Date → receiving server): {% endif %}{{ header.XMailMetaTransit }}">
+            <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.4"/></svg>
+            {{ header.XMailMetaTransit }}
+          </span>
+          {% else %}
+          <span class="ks-pill ks-pill-time" title="{% if 'von' in ks_lh %}Zustelldauer (Date → Empfangsserver): {% else %}Delivery transit time (Date → receiving server): {% endif %}{{ header.XMailMetaTransit }}">
+            <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.4"/></svg>
+            {{ header.XMailMetaTransit }}
+          </span>
+          {% endif %}
+        {% endif %}
+
+        <!-- Foreign Sender Timezone (only shown when sender's Date: timezone differs from local & isn't UTC) -->
+        {% if header.XMailMetaTZShort %}
+        <span class="ks-pill ks-pill-info" title="{% if 'von' in ks_lh %}Abweichende Absender-Zeitzone: {% else %}Foreign sender timezone: {% endif %}{{ header.XMailMetaTZ }}">
+          <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M8 4.4V8l2.5 1.5M2.4 8h1.5"/></svg>
+          {{ header.XMailMetaTZShort }}
+        </span>
+        {% endif %}
+
+        <!-- Privacy / Read Receipt Radar -->
+        {% if header.DispositionNotificationTo or header.ReturnReceiptTo %}
+        <span class="ks-pill ks-pill-warn" title="{% if "von" in ks_lh %}Lesebestätigung{% else %}Read receipt{% endif %} angefordert an: {% if header.DispositionNotificationTo %}{{ header.DispositionNotificationTo }}{% else %}{{ header.ReturnReceiptTo }}{% endif %}">
+          <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.8 8s2.3-4.2 6.2-4.2S14.2 8 14.2 8s-2.3 4.2-6.2 4.2S1.8 8 1.8 8z"/><circle cx="8" cy="8" r="1.8"/></svg>
+          {% if "von" in ks_lh %}Lesebestätigung{% else %}Read receipt{% endif %}
+        </span>
+        {% endif %}
+
+        <!-- High Priority / Urgency -->
+        {% if header.Importance %}
+          {% with header.Importance|lower as imp %}
+            {% if "high" in imp %}
+            <span class="ks-pill ks-pill-warn" title="{% if 'von' in ks_lh %}Absender hat hohe Priorität markiert{% else %}Sender marked message as high priority{% endif %}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1.8L3.2 9h4.6l-.8 5.2L12.8 7H8.2L9 1.8z"/></svg>
+              {% if "von" in ks_lh %}Dringend{% else %}Urgent{% endif %}
+            </span>
+            {% endif %}
+          {% endwith %}
+        {% elif header.XPriority %}
+          {% if "1" in header.XPriority or "2" in header.XPriority %}
+          <span class="ks-pill ks-pill-warn" title="X-Priority: {{ header.XPriority }}">
+            <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1.8L3.2 9h4.6l-.8 5.2L12.8 7H8.2L9 1.8z"/></svg>
+            {% if "von" in ks_lh %}Dringend{% else %}Urgent{% endif %}
+          </span>
+          {% endif %}
+        {% endif %}
+
+        <!-- PHP Script / Webform Origin -->
+        {% if header.XPHPOriginatingScript or header.XPHPScript %}
+        <span class="ks-pill ks-pill-info" title="Per {% if "von" in ks_lh %}PHP-Skript{% else %}PHP script{% endif %} erzeugt: {% if header.XPHPOriginatingScript %}{{ header.XPHPOriginatingScript }}{% else %}{{ header.XPHPScript }}{% endif %}">
+          <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 4.5L2 8l3.2 3.5M10.8 4.5L14 8l-3.2 3.5M9 3.5L7 12.5"/></svg>
+          {% if "von" in ks_lh %}PHP-Skript{% else %}PHP script{% endif %}
+        </span>
+        {% endif %}
+
+        <!-- Mail Provider / Infrastructure (with crisp paper-plane relay icon!) -->
+        {% if header.XMailMetaProvider %}
+        <span class="ks-pill ks-pill-muted" title="{% if 'von' in ks_lh %}Versandinfrastruktur / Anbieter: {% else %}Sending infrastructure / provider: {% endif %}{{ header.XMailMetaProvider }}">
+          <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2L7.5 8.5M14 2l-4 12-2.5-5.5L2 6l12-4z"/></svg>
+          {{ header.XMailMetaProvider }}
+        </span>
+        {% elif header.ReturnPath %}
+          {% with header.ReturnPath|lower as rp %}
+            {% if "amazonses.com" in rp %}
+            <span class="ks-pill ks-pill-muted" title="{% if 'von' in ks_lh %}Versendet über {% else %}Sent via {% endif %}Amazon SES">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2L7.5 8.5M14 2l-4 12-2.5-5.5L2 6l12-4z"/></svg>
+              Amazon SES
+            </span>
+            {% elif "sendgrid.net" in rp %}
+            <span class="ks-pill ks-pill-muted" title="{% if 'von' in ks_lh %}Versendet über {% else %}Sent via {% endif %}SendGrid">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2L7.5 8.5M14 2l-4 12-2.5-5.5L2 6l12-4z"/></svg>
+              SendGrid
+            </span>
+            {% elif "mcsv.net" in rp or "rsgsv.net" in rp or "mcdlv.net" in rp %}
+            <span class="ks-pill ks-pill-muted" title="{% if 'von' in ks_lh %}Versendet über {% else %}Sent via {% endif %}Mailchimp">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2L7.5 8.5M14 2l-4 12-2.5-5.5L2 6l12-4z"/></svg>
+              Mailchimp
+            </span>
+            {% elif "mailgun." in rp %}
+            <span class="ks-pill ks-pill-muted" title="{% if 'von' in ks_lh %}Versendet über {% else %}Sent via {% endif %}Mailgun">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2L7.5 8.5M14 2l-4 12-2.5-5.5L2 6l12-4z"/></svg>
+              Mailgun
+            </span>
+            {% elif "sendinblue.com" in rp or "brevo.com" in rp or "sendibtd.com" in rp %}
+            <span class="ks-pill ks-pill-muted" title="{% if 'von' in ks_lh %}Versendet über {% else %}Sent via {% endif %}Brevo">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2L7.5 8.5M14 2l-4 12-2.5-5.5L2 6l12-4z"/></svg>
+              Brevo
+            </span>
+            {% elif "mtasv.net" in rp or "postmarkapp.com" in rp %}
+            <span class="ks-pill ks-pill-muted" title="{% if 'von' in ks_lh %}Versendet über {% else %}Sent via {% endif %}Postmark">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2L7.5 8.5M14 2l-4 12-2.5-5.5L2 6l12-4z"/></svg>
+              Postmark
+            </span>
+            {% endif %}
+          {% endwith %}
+        {% endif %}
+
+        <!-- Auto-Submitted / Clickable Unsubscribe / Plaintext-or-HTML-Only -->
+        {% if header.AutoSubmitted %}
+          {% with header.AutoSubmitted|lower as autosub %}
+            {% if autosub != "no" %}
+            <span class="ks-pill ks-pill-muted" title="Auto-Submitted: {{ header.AutoSubmitted }}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="10" height="8" rx="1.8"/><path d="M8 2.2V5M6 8.8h.01M10 8.8h.01M6.2 11h3.6"/></svg>
+              Auto
+            </span>
+            {% endif %}
+          {% endwith %}
+        {% endif %}
+
+        <!-- Clickable Newsletter Unsubscribe (works directly for single URL/mailto & via kmail-mailmeta.py for multi-URL headers!) -->
+        {% if header.XMailMetaUnsubscribe %}
+          {% with header.XMailMetaUnsubscribe|cut:' ' as unsub_url %}
+            {% if "https://" in unsub_url or "http://" in unsub_url or "mailto:" in unsub_url %}
+            <a class="ks-pill ks-pill-unsub" href="{{ unsub_url }}" title="{% if 'von' in ks_lh %}Newsletter abmelden: {% else %}Unsubscribe from list: {% endif %}{{ unsub_url }}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h3v10h-3M6.5 11.2L10 8 6.5 4.8M10 8H2.5"/></svg>
+              {% if "von" in ks_lh %}Abmelden{% else %}Unsubscribe{% endif %}
+            </a>
+            {% endif %}
+          {% endwith %}
+        {% elif header.ListUnsubscribe %}
+          {% if "," not in header.ListUnsubscribe %}
+            {% with header.ListUnsubscribe|cut:'<'|cut:'>'|cut:' ' as unsub_url %}
+              {% if "https://" in unsub_url or "http://" in unsub_url or "mailto:" in unsub_url %}
+              <a class="ks-pill ks-pill-unsub" href="{{ unsub_url }}" title="{% if 'von' in ks_lh %}Newsletter abmelden: {% else %}Unsubscribe from list: {% endif %}{{ unsub_url }}">
+                <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h3v10h-3M6.5 11.2L10 8 6.5 4.8M10 8H2.5"/></svg>
+                {% if "von" in ks_lh %}Abmelden{% else %}Unsubscribe{% endif %}
+              </a>
+              {% endif %}
+            {% endwith %}
+          {% elif header.ListUnsubscribePost %}
+          <span class="ks-pill ks-pill-muted" title="List-Unsubscribe enthält mehrere Links (MailMeta-Filter ausführen für direkten Klick-Link oder unter Details ansehen)">
+            <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.8" width="11" height="10.4" rx="1.4"/><path d="M5 6h6M5 8.8h6M5 11.2h3.5"/></svg>
+            Newsletter
+          </span>
+          {% endif %}
+        {% endif %}
+
+        {% if header.ContentType %}
+          {% with header.ContentType|lower as ct %}
+            {% if "text/plain" in ct %}
+            <span class="ks-pill ks-pill-muted" title="{% if 'von' in ks_lh %}Reine Text-Mail{% else %}Plain-text email{% endif %} (Content-Type: {{ header.ContentType }})">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2.2h5.2L12.5 5.5v8.3H4V2.2z"/><path d="M6 8h4.5M6 10.6h3.2"/></svg>
+              Plaintext
+            </span>
+            {% elif "text/html" in ct %}
+            <span class="ks-pill ks-pill-muted" title="{% if 'von' in ks_lh %}Reine HTML-Mail ohne Text-Alternative{% else %}HTML-only email without plain-text alternative{% endif %}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 4.5L2 8l3.2 3.5M10.8 4.5L14 8l-3.2 3.5"/></svg>
+              {% if "von" in ks_lh %}Nur HTML{% else %}HTML only{% endif %}
+            </span>
+            {% endif %}
+          {% endwith %}
+        {% endif %}
+
+        <!-- XMPP / Jabber (RFC 7259 Jabber-ID or X-Jabber-ID) -->
+        {% if header.JabberID %}
+        <a class="ks-pill ks-pill-xmpp" href="xmpp:{{ header.JabberID|cut:' ' }}" title="{% if 'von' in ks_lh %}XMPP / Jabber-Adresse öffnen: {% else %}Open XMPP / Jabber address: {% endif %}{{ header.JabberID }}">
+          <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.2A1.7 1.7 0 0 1 4.2 2.5h7.6a1.7 1.7 0 0 1 1.7 1.7v5.2a1.7 1.7 0 0 1-1.7 1.7H7l-3 2.4v-2.4h-.1a1.7 1.7 0 0 1-1.4-1.7V4.2z"/></svg>
+          <span class="ks-pill-ellipsis">XMPP: {{ header.JabberID }}</span>
+        </a>
+        {% elif header.XJabberID %}
+        <a class="ks-pill ks-pill-xmpp" href="xmpp:{{ header.XJabberID|cut:' ' }}" title="{% if 'von' in ks_lh %}XMPP / Jabber-Adresse öffnen: {% else %}Open XMPP / Jabber address: {% endif %}{{ header.XJabberID }}">
+          <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.2A1.7 1.7 0 0 1 4.2 2.5h7.6a1.7 1.7 0 0 1 1.7 1.7v5.2a1.7 1.7 0 0 1-1.7 1.7H7l-3 2.4v-2.4h-.1a1.7 1.7 0 0 1-1.4-1.7V4.2z"/></svg>
+          <span class="ks-pill-ellipsis">XMPP: {{ header.XJabberID }}</span>
+        </a>
+        {% endif %}
+
+        <!-- Matrix ID -->
+        {% if header.MatrixID %}
+        <span class="ks-pill ks-pill-xmpp" title="Matrix-ID: {{ header.MatrixID }}">
+          <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 2.5H2.5v11h1.7M11.8 2.5h1.7v11h-1.7M5.5 10.5V5.5l2.5 2.4 2.5-2.4v5"/></svg>
+          <span class="ks-pill-ellipsis">Matrix: {{ header.MatrixID }}</span>
+        </span>
+        {% elif header.XMatrix %}
+        <span class="ks-pill ks-pill-xmpp" title="Matrix-ID: {{ header.XMatrix }}">
+          <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 2.5H2.5v11h1.7M11.8 2.5h1.7v11h-1.7M5.5 10.5V5.5l2.5 2.4 2.5-2.4v5"/></svg>
+          <span class="ks-pill-ellipsis">Matrix: {{ header.XMatrix }}</span>
+        </span>
+        {% endif %}
+
+        <!-- GitHub / GitLab Dev Hints -->
+        {% if header.XGitHubReason %}
+        <span class="ks-pill ks-pill-info" title="{% if 'von' in ks_lh %}GitHub-Benachrichtigungsgrund: {% else %}GitHub notification reason: {% endif %}{{ header.XGitHubReason }}">
+          <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="4.5" cy="3.8" r="1.5"/><circle cx="11.5" cy="5.5" r="1.5"/><circle cx="4.5" cy="12.2" r="1.5"/><path d="M4.5 5.3v5.4M11.5 7c0 2.5-2 3.2-7 3.2"/></svg>
+          GitHub: {{ header.XGitHubReason }}
+        </span>
+        {% endif %}
+        {% if header.XGitLabProject %}
+        <span class="ks-pill ks-pill-info" title="{% if 'von' in ks_lh %}GitLab-Projekt: {% else %}GitLab project: {% endif %}{{ header.XGitLabProject }}">
+          <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="4.5" cy="3.8" r="1.5"/><circle cx="11.5" cy="5.5" r="1.5"/><circle cx="4.5" cy="12.2" r="1.5"/><path d="M4.5 5.3v5.4M11.5 7c0 2.5-2 3.2-7 3.2"/></svg>
+          <span class="ks-pill-ellipsis">GitLab: {{ header.XGitLabProject }}</span>
+        </span>
+        {% endif %}
+
+        <!-- Archived-At (RFC 5064) -->
+        {% if header.ArchivedAt %}
+          {% with header.ArchivedAt|cut:'<'|cut:'>'|cut:' ' as arch_url %}
+            {% if "https://" in arch_url or "http://" in arch_url %}
+            <a class="ks-pill ks-pill-xmpp" href="{{ arch_url }}" title="{% if 'von' in ks_lh %}Listen-Archiv öffnen: {% else %}Open list archive: {% endif %}{{ arch_url }}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2.8" width="12" height="3" rx="0.8"/><path d="M3.2 5.8v7.4h9.6V5.8M6.5 8.8h3"/></svg>
+              {% if "von" in ks_lh %}Archiv{% else %}Archive{% endif %}
+            </a>
+            {% endif %}
+          {% endwith %}
+        {% endif %}
+
+        <!-- Homepage / URL -->
+        {% if header.XHomepage %}
+          {% with header.XHomepage|cut:'<'|cut:'>'|cut:' ' as hp_url %}
+            {% if "https://" in hp_url or "http://" in hp_url %}
+            <a class="ks-pill ks-pill-xmpp" href="{{ hp_url }}" title="{% if 'von' in ks_lh %}Absender-Website: {% else %}Sender website: {% endif %}{{ hp_url }}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2.5h4v4M13.5 2.5L7.5 8.5M12 9v4.2H2.8V4H7"/></svg>
+              Web
+            </a>
+            {% endif %}
+          {% endwith %}
+        {% elif header.XURL %}
+          {% with header.XURL|cut:'<'|cut:'>'|cut:' ' as hp_url %}
+            {% if "https://" in hp_url or "http://" in hp_url %}
+            <a class="ks-pill ks-pill-xmpp" href="{{ hp_url }}" title="{% if 'von' in ks_lh %}Absender-Website: {% else %}Sender website: {% endif %}{{ hp_url }}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2.5h4v4M13.5 2.5L7.5 8.5M12 9v4.2H2.8V4H7"/></svg>
+              Web
+            </a>
+            {% endif %}
+          {% endwith %}
+        {% endif %}
+
+        <!-- Mail Client: concise name even for unfiltered mails (full string always in tooltip & Details) -->
+        {% if header.XMailMetaClient %}
+        <span class="ks-pill ks-pill-client" title="Mail-Client: {% if header.UserAgent %}{{ header.UserAgent }}{% elif header.XMailer %}{{ header.XMailer }}{% elif header.XNewsreader %}{{ header.XNewsreader }}{% else %}{{ header.XMailMetaClient }} (aus Headern erkannt){% endif %}">
+          <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3.2" width="12" height="9.6" rx="1.6"/><path d="M2.5 4.5L8 8.6l5.5-4.1"/></svg>
+          <span class="ks-pill-ellipsis">{{ header.XMailMetaClient }}</span>
+        </span>
+        {% elif header.UserAgent or header.XMailer or header.XMailAgent or header.XNewsreader or header.XMimeOLE %}
+          {% with header.UserAgent|default:header.XMailer|default:header.XMailAgent|default:header.XNewsreader|default:header.XMimeOLE as raw_cl %}
+            {% with raw_cl|lower as cl %}
+            <span class="ks-pill ks-pill-client" title="{% if 'von' in ks_lh %}Mail-Client: {% else %}Mail client: {% endif %}{{ raw_cl }}">
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3.2" width="12" height="9.6" rx="1.6"/><path d="M2.5 4.5L8 8.6l5.5-4.1"/></svg>
+              <span class="ks-pill-ellipsis">{% if "apple mail" in cl %}Apple Mail{% elif "iphone mail" in cl %}iPhone Mail{% elif "ipad mail" in cl %}iPad Mail{% elif "phpmailer" in cl %}PHPMailer{% elif "thunderbird" in cl %}Thunderbird{% elif "betterbird" in cl %}Betterbird{% elif "kmail" in cl %}KMail{% elif "roundcube" in cl %}Roundcube{% elif "microsoft outlook" in cl %}Outlook{% elif "evolution" in cl %}Evolution{% elif "claws mail" in cl %}Claws Mail{% elif "neomutt" in cl %}NeoMutt{% elif "mutt" in cl %}Mutt{% elif "swiftmailer" in cl %}SwiftMailer{% elif "symfony" in cl %}Symfony Mailer{% elif "nodemailer" in cl %}Nodemailer{% elif "wordpress" in cl %}WordPress{% elif "mimeole" in cl %}Outlook / Exchange{% else %}{{ raw_cl|truncatechars:22 }}{% endif %}</span>
+            </span>
+            {% endwith %}
+          {% endwith %}
+        {% endif %}
+
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Collapsible Technical & Forensics Drawer (Pure HTML5 <details>, no JS needed) -->
+    {% if not header.isprinting %}
+      {% if header.XMailMetaASN or header.XMailMetaOrigin or header.XMailMetaRoute or header.Received or header.AuthenticationResults or header.ARCAuthenticationResults or header.ReceivedSPF or header.DKIMSignature or header.ReturnPath or header.DeliveredTo or header.XOriginalTo or header.UserAgent or header.XMailer or header.JabberID or header.XJabberID or header.Face or header.XFace or header.OpenPGP or header.Autocrypt or header.ListUnsubscribe or header.XOriginatingIP or header.XSpamStatus or header.XRspamdAction or header.XSpamdResult or header.XForefrontAntispamReport or header.XVirusScanned or header.MessageId %}
+      <details class="ks-details">
+        <summary class="ks-details-summary">
+          <span class="ks-summary-left">
+            <svg class="ks-ico ks-ico-server" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2.5" width="12" height="4.5" rx="1.2"/>
+              <rect x="2" y="9" width="12" height="4.5" rx="1.2"/>
+              <circle cx="4.5" cy="4.75" r="0.7" fill="currentColor" stroke="none"/>
+              <circle cx="4.5" cy="11.25" r="0.7" fill="currentColor" stroke="none"/>
+            </svg>
+            {% if header.XMailMetaASN %}
+            <span class="ks-server-preview" title="{{ header.XMailMetaRoute }}">{{ header.XMailMetaASN }}{% if header.XMailMetaHopsSummary %} · {{ header.XMailMetaHopsSummary }}{% elif header.XMailMetaHopsCount %} · {{ header.XMailMetaHopsCount }}{% endif %}</span>
+            {% elif header.XMailMetaHopsSummary %}
+            <span class="ks-server-preview" title="{{ header.XMailMetaRoute }}">{{ header.XMailMetaHopsSummary }}{% if header.Received %} · {{ header.Received }}{% endif %}</span>
+            {% elif header.XMailMetaHopsCount %}
+            <span class="ks-server-preview" title="{{ header.XMailMetaRoute }}">{{ header.XMailMetaHopsCount }}{% if header.Received %} · {{ header.Received }}{% endif %}</span>
+            {% elif header.Received %}
+            <span class="ks-server-preview" title="{{ header.Received }}">{{ header.Received }}</span>
+            {% else %}
+            <span class="ks-server-preview">{% if "von" in ks_lh %}Mailserver, Authentifizierung &amp; technische Kopfzeilen{% else %}Mail servers, authentication &amp; technical headers{% endif %}</span>
+            {% endif %}
+          </span>
+          <span class="ks-summary-toggle">
+            <span class="ks-toggle-label">Details</span>
+            <svg class="ks-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4.2 6.2L8 10l3.8-3.8"/>
+            </svg>
+          </span>
+        </summary>
+
+        <div class="ks-tech-panel">
+
+          <!-- Section 1: Origin, Route & Delivery -->
+          {% if header.XMailMetaOrigin or header.XMailMetaNetwork or header.XMailMetaSpoof or header.XMailMetaTransit or header.XMailMetaRoute or header.Received %}
+          <div class="ks-tech-section-title ks-sec-origin">
+            <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M2.2 8h11.6M8 2a9 9 0 0 1 0 12M8 2a9 9 0 0 0 0 12"/></svg>
+            {% if "von" in ks_lh %}Herkunft, Route &amp; Zustellung{% else %}Origin, Route &amp; Delivery{% endif %}
+          </div>
+          <div class="ks-tech-grid">
+            {% if header.XMailMetaOrigin %}
+            <div class="ks-tech-key">Origin</div>
+            <div class="ks-tech-val ks-mono">{{ header.XMailMetaOrigin }}{% if header.XMailMetaOriginIP %} [{{ header.XMailMetaOriginIP }}]{% endif %}</div>
+            {% endif %}
+
+            {% if header.XMailMetaNetwork %}
+            <div class="ks-tech-key">{% if "von" in ks_lh %}Netzwerk / VPN{% else %}Network / VPN{% endif %}</div>
+            <div class="ks-tech-val ks-mono">{{ header.XMailMetaNetwork }}</div>
+            {% endif %}
+
+            {% if header.XMailMetaSpoof %}
+            <div class="ks-tech-key">{% if "von" in ks_lh %}Absender-Check{% else %}Sender check{% endif %}</div>
+            <div class="ks-tech-val ks-tech-warn">{{ header.XMailMetaSpoof }}</div>
+            {% endif %}
+
+            {% if header.XMailMetaTransit %}
+            <div class="ks-tech-key">{% if "von" in ks_lh %}Zustellzeit{% else %}Transit time{% endif %}</div>
+            <div class="ks-tech-val ks-mono">{{ header.XMailMetaTransit }}</div>
+            {% endif %}
+
+            {% if header.XMailMetaTZ %}
+            <div class="ks-tech-key">{% if "von" in ks_lh %}Absender-Zeitzone{% else %}Sender timezone{% endif %}</div>
+            <div class="ks-tech-val ks-mono">{{ header.XMailMetaTZ }}</div>
+            {% endif %}
+
+            {% if header.XMailMetaCountryPath %}
+            <div class="ks-tech-key">{% if "von" in ks_lh %}Länder-Route{% else %}Country route{% endif %}</div>
+            <div class="ks-tech-val ks-mono">{{ header.XMailMetaCountryPath }}</div>
+            {% endif %}
+
+            {% if header.XMailMetaRoute %}
+            <div class="ks-tech-key">{% if "von" in ks_lh %}Hop-Route{% else %}Hop route{% endif %}</div>
+            <div class="ks-tech-val ks-mono">{{ header.XMailMetaRoute }}</div>
+            {% endif %}
+
+            {% if header.Received %}
+            <div class="ks-tech-key">{% if "von" in ks_lh %}Letzter Hop{% else %}Last hop{% endif %}</div>
+            <div class="ks-tech-val ks-mono">{{ header.Received }}</div>
+            {% endif %}
+          </div>
+          {% endif %}
+
+          <!-- Section 2: Authentication, Spam & Security -->
+          {% if header.XMailMetaTLS or header.XMailMetaDKIMInfo or header.AuthenticationResults or header.ARCAuthenticationResults or header.ReceivedSPF or header.DKIMSignature or header.BIMILocation or header.XDmarcTest or header.XSpamFlag or header.XSpamScore or header.XSpamLevel or header.XSpamStatus or header.XRspamdAction or header.XSpamdResult or header.XSpamdBar or header.XKasSpamfilter or header.Xpolicydweight or header.XForefrontAntispamReport or header.XMicrosoftAntispam or header.XVirusScanned or header.XVirusStatus or header.OpenPGP or header.Autocrypt or header.DispositionNotificationTo %}
+          <div class="ks-tech-section-title ks-sec-security">
+            <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2l5 2v4c0 3.2-2.1 5.3-5 6-2.9-.7-5-2.8-5-6V4l5-2z"/><path d="M5.6 8.2l1.6 1.6 3.3-3.4"/></svg>
+            {% if "von" in ks_lh %}Authentifizierung, Spam &amp; Sicherheit{% else %}Authentication, Spam &amp; Security{% endif %}
+          </div>
+          <div class="ks-tech-grid">
+            {% if header.XMailMetaTLS %}
+            <div class="ks-tech-key">{% if "von" in ks_lh %}Transport-Krypto{% else %}Transport crypto{% endif %}</div>
+            <div class="ks-tech-val ks-mono{% if header.XMailMetaTLSStatus == 'plain' or header.XMailMetaTLSStatus == 'weak' %} ks-tech-warn{% endif %}">{{ header.XMailMetaTLS }}</div>
+            {% endif %}
+
+            {% if header.XMailMetaDKIMInfo %}
+            <div class="ks-tech-key">{% if "von" in ks_lh %}DKIM-Details{% else %}DKIM details{% endif %}</div>
+            <div class="ks-tech-val ks-mono{% if header.XMailMetaDKIMWeak %} ks-tech-warn{% endif %}">{{ header.XMailMetaDKIMInfo }}</div>
+            {% endif %}
+
+            {% if header.AuthenticationResults %}
+            <div class="ks-tech-key">Auth-Results</div>
+            <div class="ks-tech-val ks-mono">{{ header.AuthenticationResults }}</div>
+            {% endif %}
+
+            {% if header.XDmarcTest %}
+            <div class="ks-tech-key">X-Dmarc-Test</div>
+            <div class="ks-tech-val ks-mono">{{ header.XDmarcTest }}</div>
+            {% endif %}
+
+            {% if header.ARCAuthenticationResults %}
+            <div class="ks-tech-key">ARC-Auth</div>
+            <div class="ks-tech-val ks-mono">{{ header.ARCAuthenticationResults }}</div>
+            {% endif %}
+
+            {% if header.ReceivedSPF %}
+            <div class="ks-tech-key">Received-SPF</div>
+            <div class="ks-tech-val ks-mono">{{ header.ReceivedSPF }}</div>
+            {% endif %}
+
+            {% if header.DKIMSignature %}
+            <div class="ks-tech-key">DKIM-Signature</div>
+            <div class="ks-tech-val ks-mono">{{ header.DKIMSignature|truncatechars:260 }}</div>
+            {% endif %}
+
+            {% if header.BIMILocation %}
+            <div class="ks-tech-key">BIMI-Location</div>
+            <div class="ks-tech-val ks-mono">{{ header.BIMILocation }}</div>
+            {% endif %}
+
+            {% if header.XSpamFlag or header.XSpamScore or header.XSpamLevel %}
+            <div class="ks-tech-key">{% if "von" in ks_lh %}Spam-Bewertung{% else %}Spam rating{% endif %}</div>
+            <div class="ks-tech-val ks-mono">{% if header.XSpamFlag %}Flag={{ header.XSpamFlag }} {% endif %}{% if header.XSpamScore %}Score={{ header.XSpamScore }} {% endif %}{% if header.XSpamLevel %}Level={{ header.XSpamLevel }}{% endif %}</div>
+            {% endif %}
+
+            {% if header.XSpamStatus %}
+            <div class="ks-tech-key">X-Spam-Status</div>
+            <div class="ks-tech-val ks-mono">{{ header.XSpamStatus }}</div>
+            {% endif %}
+
+            {% if header.XRspamdAction %}
+            <div class="ks-tech-key">Rspamd-Action</div>
+            <div class="ks-tech-val ks-mono">{{ header.XRspamdAction }}</div>
+            {% endif %}
+
+            {% if header.XSpamdResult %}
+            <div class="ks-tech-key">Rspamd-Result</div>
+            <div class="ks-tech-val ks-mono">{{ header.XSpamdResult|truncatechars:320 }}</div>
+            {% endif %}
+
+            {% if header.XSpamdBar %}
+            <div class="ks-tech-key">Rspamd-Bar</div>
+            <div class="ks-tech-val ks-mono">{{ header.XSpamdBar }}</div>
+            {% endif %}
+
+            {% if header.XKasSpamfilter %}
+            <div class="ks-tech-key">KAS-Spamfilter</div>
+            <div class="ks-tech-val ks-mono">{{ header.XKasSpamfilter }}</div>
+            {% endif %}
+
+            {% if header.Xpolicydweight %}
+            <div class="ks-tech-key">policyd-weight</div>
+            <div class="ks-tech-val ks-mono">{{ header.Xpolicydweight }}</div>
+            {% endif %}
+
+            {% if header.XForefrontAntispamReport %}
+            <div class="ks-tech-key">M365 Antispam</div>
+            <div class="ks-tech-val ks-mono">{{ header.XForefrontAntispamReport }}</div>
+            {% endif %}
+
+            {% if header.XMicrosoftAntispam %}
+            <div class="ks-tech-key">MS-Antispam</div>
+            <div class="ks-tech-val ks-mono">{{ header.XMicrosoftAntispam }}</div>
+            {% endif %}
+
+            {% if header.XVirusScanned or header.XVirusStatus %}
+            <div class="ks-tech-key">{% if "von" in ks_lh %}Virenprüfung{% else %}Virus scan{% endif %}</div>
+            <div class="ks-tech-val ks-mono">{% if header.XVirusStatus %}{{ header.XVirusStatus }}{% endif %}{% if header.XVirusStatus and header.XVirusScanned %} — {% endif %}{% if header.XVirusScanned %}{{ header.XVirusScanned }}{% endif %}</div>
+            {% endif %}
+
+            {% if header.OpenPGP %}
+            <div class="ks-tech-key">OpenPGP</div>
+            <div class="ks-tech-val ks-mono">{{ header.OpenPGP }}</div>
+            {% endif %}
+
+            {% if header.Autocrypt %}
+            <div class="ks-tech-key">Autocrypt</div>
+            <div class="ks-tech-val ks-mono">{{ header.Autocrypt|truncatechars:140 }}</div>
+            {% endif %}
+
+            {% if header.DispositionNotificationTo %}
+            <div class="ks-tech-key">{% if "von" in ks_lh %}Lesebestätigung{% else %}Read receipt{% endif %}</div>
+            <div class="ks-tech-val ks-mono">{{ header.DispositionNotificationTo }}</div>
+            {% endif %}
+          </div>
+          {% endif %}
+
+          <!-- Section 3: Client, Routing & Nerd Metadata -->
+          {% if header.ReturnPath or header.DeliveredTo or header.XOriginalTo or header.XOriginatingIP or header.UserAgent or header.XMailer or header.XMailAgent or header.XMailMetaClient or header.XOperatingSystem or header.ContentType or header.XPHPOriginatingScript or header.XPHPScript or header.AutoSubmitted or header.Precedence or header.JabberID or header.XJabberID or header.MatrixID or header.XMatrix or header.Face or header.XFace or header.listid or header.ListUnsubscribe or header.FeedbackID or header.ArchivedAt or header.XGitHubReason or header.XGitLabProject or header.MessageId %}
+          <div class="ks-tech-section-title ks-sec-meta">
+            <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/><circle cx="5.5" cy="4.5" r="1.4" fill="currentColor"/><circle cx="10.5" cy="8" r="1.4" fill="currentColor"/><circle cx="6.8" cy="11.5" r="1.4" fill="currentColor"/></svg>
+            {% if "von" in ks_lh %}Client, Routing &amp; Metadaten{% else %}Client, Routing &amp; Metadata{% endif %}
+          </div>
+          <div class="ks-tech-grid">
+            {% if header.ReturnPath %}
+            <div class="ks-tech-key">Return-Path</div>
+            <div class="ks-tech-val ks-mono">{{ header.ReturnPath }}</div>
+            {% endif %}
+
+            {% if header.DeliveredTo %}
+            <div class="ks-tech-key">Delivered-To</div>
+            <div class="ks-tech-val ks-mono">{{ header.DeliveredTo }}</div>
+            {% endif %}
+
+            {% if header.XOriginalTo %}
+            <div class="ks-tech-key">X-Original-To</div>
+            <div class="ks-tech-val ks-mono">{{ header.XOriginalTo }}</div>
+            {% endif %}
+
+            {% if header.XOriginatingIP %}
+            <div class="ks-tech-key">Originating-IP</div>
+            <div class="ks-tech-val ks-mono">{{ header.XOriginatingIP }}</div>
+            {% endif %}
+
+            {% if header.UserAgent %}
+            <div class="ks-tech-key">User-Agent</div>
+            <div class="ks-tech-val ks-mono">{{ header.UserAgent }}</div>
+            {% endif %}
+
+            {% if header.XMailer %}
+            <div class="ks-tech-key">X-Mailer</div>
+            <div class="ks-tech-val ks-mono">{{ header.XMailer }}</div>
+            {% endif %}
+
+            {% if header.XMailAgent %}
+            <div class="ks-tech-key">X-Mail-Agent</div>
+            <div class="ks-tech-val ks-mono">{{ header.XMailAgent }}</div>
+            {% endif %}
+
+            {% if header.XMailMetaClient and not header.UserAgent and not header.XMailer %}
+            <div class="ks-tech-key">{% if "von" in ks_lh %}Mail-Client{% else %}Mail client{% endif %}</div>
+            <div class="ks-tech-val ks-mono">{{ header.XMailMetaClient }}</div>
+            {% endif %}
+
+            {% if header.XOperatingSystem %}
+            <div class="ks-tech-key">{% if "von" in ks_lh %}Betriebssystem{% else %}Operating system{% endif %}</div>
+            <div class="ks-tech-val ks-mono">{{ header.XOperatingSystem }}</div>
+            {% endif %}
+
+            {% if header.ContentType %}
+            <div class="ks-tech-key">Content-Type</div>
+            <div class="ks-tech-val ks-mono">{{ header.ContentType }}</div>
+            {% endif %}
+
+            {% if header.XPHPOriginatingScript or header.XPHPScript %}
+            <div class="ks-tech-key">{% if "von" in ks_lh %}PHP-Skript{% else %}PHP script{% endif %}</div>
+            <div class="ks-tech-val ks-mono">{% if header.XPHPOriginatingScript %}{{ header.XPHPOriginatingScript }}{% else %}{{ header.XPHPScript }}{% endif %}</div>
+            {% endif %}
+
+            {% if header.AutoSubmitted %}
+            <div class="ks-tech-key">Auto-Submitted</div>
+            <div class="ks-tech-val ks-mono">{{ header.AutoSubmitted }}</div>
+            {% endif %}
+
+            {% if header.Precedence %}
+            <div class="ks-tech-key">Precedence</div>
+            <div class="ks-tech-val ks-mono">{{ header.Precedence }}</div>
+            {% endif %}
+
+            {% if header.JabberID %}
+            <div class="ks-tech-key">XMPP (Jabber)</div>
+            <div class="ks-tech-val ks-mono"><a class="ks-tech-link" href="xmpp:{{ header.JabberID|cut:' ' }}">{{ header.JabberID }}</a></div>
+            {% endif %}
+
+            {% if header.XJabberID %}
+            <div class="ks-tech-key">X-Jabber-ID</div>
+            <div class="ks-tech-val ks-mono"><a class="ks-tech-link" href="xmpp:{{ header.XJabberID|cut:' ' }}">{{ header.XJabberID }}</a></div>
+            {% endif %}
+
+            {% if header.MatrixID or header.XMatrix %}
+            <div class="ks-tech-key">Matrix-ID</div>
+            <div class="ks-tech-val ks-mono">{% if header.MatrixID %}{{ header.MatrixID }}{% else %}{{ header.XMatrix }}{% endif %}</div>
+            {% endif %}
+
+            {% if header.Face or header.XFace %}
+            <div class="ks-tech-key">{% if "von" in ks_lh %}Avatar-Header{% else %}Avatar header{% endif %}</div>
+            <div class="ks-tech-val">
+              {% if header.Face %}Face (48×48 PNG){% endif %}{% if header.Face and header.XFace %}, {% endif %}{% if header.XFace %}X-Face (48×48 XBM){% endif %} {% if "von" in ks_lh %}– im Kontaktbild oben links gerendert{% else %}– rendered in the contact avatar top-left{% endif %}
+            </div>
+            {% endif %}
+
+            {% if header.listid %}
+            <div class="ks-tech-key">List-Id</div>
+            <div class="ks-tech-val ks-mono">{{ header.listid }}</div>
+            {% endif %}
+
+            {% if header.XMailMetaUnsubscribe %}
+            <div class="ks-tech-key">{% if "von" in ks_lh %}Abmelde-Link{% else %}Unsubscribe link{% endif %}</div>
+            <div class="ks-tech-val ks-mono"><a class="ks-tech-link" href="{{ header.XMailMetaUnsubscribe|cut:' ' }}">{{ header.XMailMetaUnsubscribe }}</a></div>
+            {% endif %}
+
+            {% if header.ListUnsubscribe %}
+            <div class="ks-tech-key">List-Unsubscribe</div>
+            <div class="ks-tech-val ks-mono">{{ header.ListUnsubscribe }}</div>
+            {% endif %}
+
+            {% if header.FeedbackID %}
+            <div class="ks-tech-key">Feedback-ID</div>
+            <div class="ks-tech-val ks-mono">{{ header.FeedbackID }}</div>
+            {% endif %}
+
+            {% if header.ArchivedAt %}
+            <div class="ks-tech-key">Archived-At</div>
+            <div class="ks-tech-val ks-mono">{{ header.ArchivedAt }}</div>
+            {% endif %}
+
+            {% if header.XGitHubReason %}
+            <div class="ks-tech-key">GitHub-Reason</div>
+            <div class="ks-tech-val ks-mono">{{ header.XGitHubReason }}</div>
+            {% endif %}
+
+            {% if header.XGitLabProject %}
+            <div class="ks-tech-key">{% if "von" in ks_lh %}GitLab-Projekt{% else %}GitLab project{% endif %}</div>
+            <div class="ks-tech-val ks-mono">{{ header.XGitLabProject }}</div>
+            {% endif %}
+
+            {% if header.MessageId %}
+            <div class="ks-tech-key">{{ header.MessageIdi18n }}</div>
+            <div class="ks-tech-val ks-mono">{{ header.MessageId }}</div>
+            {% endif %}
+          </div>
+          {% endif %}
+
+          <!-- Subtle companion filter tip (hidden automatically once kmail-mailmeta.py is active) -->
+          {% if not header.XMailMetaVersion and not header.XMailMetaOrigin and not header.XMailMetaHopsSummary %}
+          <div class="ks-filter-tip">
+            <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 7.2v3.6M8 5.2h.01"/></svg>
+            <span>{% if "von" in ks_lh %}<strong>Klarsicht Forensik-Filter:</strong> Für Länderflaggen, volle Hop-Route, VPN/Tor-Erkennung, Post-Quanten-TLS, Zustellzeit &amp; Anti-Spoofing den enthaltenen Filter <code>~/.local/share/messageviewer/themes/klarsicht/scripts/kmail-mailmeta.py</code> in KMail unter <em>Einstellungen → Filter einrichten → Durch Programm leiten</em> einbinden (Anleitung in <code>README.md</code>).{% else %}<strong>Klarsicht Forensics Filter:</strong> For country flags, full hop routes, VPN/Tor detection, post-quantum TLS, transit time &amp; anti-spoofing, connect the bundled filter <code>~/.local/share/messageviewer/themes/klarsicht/scripts/kmail-mailmeta.py</code> via <em>Settings → Configure Filters → Pipe Through</em> (see <code>README.md</code>).{% endif %}</span>
+          </div>
+          {% endif %}
+        </div>
+      </details>
+      {% endif %}
+    {% endif %}
+
+    <!-- Attachments (with pure CSS attachment count via counter() + order!) -->
+    {% if header.hasAttachment %}
+    <div class="ks-attachments" id="kmailHeaderAttachments" data-att-label="{{ header.attachmentI18n }}">
+      <svg class="ks-ico ks-att-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M13.2 7.4L7.7 12.9a3.2 3.2 0 0 1-4.5-4.5l6.2-6.2a2.1 2.1 0 0 1 3 3l-6.1 6.1a1.1 1.1 0 0 1-1.5-1.5l5.4-5.4"/>
+      </svg>
+      <div id="attachmentInjectionPoint" class="ks-attachments-list">{{ header.attachmentHtml|safe }}</div>
+    </div>
+    {% endif %}
+
+    <!-- KMail Spam Status Meter (if configured in KMail) -->
+    {% if header.spamHTML %}
+    <div class="ks-spam-row">
+      <span class="ks-spam-label">{{ header.spamstatusi18n }}</span>
+      <span class="ks-spam-value">{{ header.spamHTML|safe }}</span>
+    </div>
+    {% endif %}
+
+  </div>
+</div>
+
+{% endwith %}
+
+<div id="kmailContent">

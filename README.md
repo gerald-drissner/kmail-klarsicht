@@ -1,0 +1,154 @@
+# Klarsicht — Forensics & Privacy Header Theme for KDE KMail
+
+**[Deutsch](README.de.md)** · **English**
+
+**Klarsicht** *(German for "clear view")* is a clean, high-readability header theme for **KDE KMail** (KF6 / Qt 6). It uses your native **KDE Plasma colors and font size** — no hardcoded background colors, no shrunk text — and turns opaque email headers into clear security, transport, and routing signals at a glance.
+
+It works immediately after 1-click installation from the KDE Store, and ships with an **optional, zero-dependency Python companion filter** (`kmail-mailmeta.py`) for country flags, VPN/Tor detection, full hop routes, Post-Quantum TLS inspection, and anti-spoofing.
+
+Automatically adapts to **German** and **English** based on KMail's interface language (and uses KMail's native translations for address fields and attachments across all 40+ KDE languages).
+
+---
+
+## Screenshots
+
+### Dark Theme (Breeze / Custom Plasma Dark) + Expanded Details
+![Klarsicht Dark Theme with expanded technical details](screenshots/klarsicht-dark-details-en.png)
+
+### Light Theme (Breeze Light)
+![Klarsicht Light Theme](screenshots/klarsicht-light-en.png)
+
+### Anti-Spoofing, VPN & Delay Warnings
+![Klarsicht Anti-Spoofing and VPN Warning](screenshots/klarsicht-warning-dark-en.png)
+
+### German UI (Automatic via KMail Locale)
+![Klarsicht German Dark Theme](screenshots/klarsicht-dark-details-de.png)
+
+---
+
+## What Works Out of the Box vs. Optional Forensics Filter
+
+| Feature | Theme Only (1-Click Install) | + Optional `kmail-mailmeta.py` Filter |
+| --- | :---: | :---: |
+| Native KDE Plasma colors (Dark & Light) & exact KMail font size | ✓ | ✓ |
+| Full-width layout, soft inverse `From:` chip, pure-CSS attachment counter | ✓ | ✓ |
+| `SPF`, `DKIM`, `DMARC` (incl. `X-Dmarc-Test`), `ARC`, `BIMI` badges | ✓ | ✓ |
+| `S/MIME · SHA-512` / `OpenPGP` / `PGP Inline` / `Autocrypt` badges | ✓ | ✓ |
+| SpamAssassin, Rspamd, M365 EOP & ClamAV spam/virus radar | ✓ | ✓ |
+| Read receipt radar, High Priority, Auto-Submitted, PHP script, `Face`/`X-Face`, `XMPP`, `Matrix` | ✓ | ✓ |
+| Clickable `Unsubscribe` pill (`List-Unsubscribe`) | Single URL | Any multi-URL header |
+| 3 color-coded collapsible **Details** sections (pure HTML5, zero JS) | ✓ | ✓ |
+| **Origin country flag, city & ASN** (`🇺🇸 US · Redmond`) | — | ✓ |
+| **Full server hop route & country path** (`7 hops (🇺🇸 US → 🇮🇪 IE → 🇬🇧 GB → 🇩🇪 DE)`) | Last hop only | ✓ |
+| **VPN / Tor / Proxy / Abuse / Cloud / Mobile / ISP classification** | — | ✓ |
+| **Full-chain Post-Quantum TLS** (`TLS 1.3 · PQ`, e.g. `X25519MLKEM768`) & plaintext-hop warning | Last hop only | ✓ |
+| **DKIM key strength** (`RSA-2048` / `Ed25519` + weak `1024-bit` / `SHA-1` warning) | — | ✓ |
+| **Delivery transit time** & **foreign sender timezone** (`UTC-5` anti-phishing chip) | — | ✓ |
+| **Anti-Spoofing alert banner** (forged display name, `Reply-To` / `Return-Path` mismatch) | — | ✓ |
+| **80+ mail providers & 40+ mail clients** (incl. FairEmail, SimpleLogin, GMX, WEB.DE, Spark, M365) | Basic | ✓ |
+
+---
+
+## Installation
+
+### Option A: 1-Click Install via KDE Store (Recommended)
+
+1. In KMail, open **View → Headers → Download New Themes…**
+2. Search for **Klarsicht** and click **Install**.
+3. Restart KMail and select **View → Headers → Klarsicht**.
+
+### Option B: Install from GitHub / Release Archive
+
+```bash
+git clone https://github.com/gerald-drissner/kmail-klarsicht.git
+cd kmail-klarsicht
+./install.sh
+```
+
+Or from a downloaded release tarball:
+
+```bash
+tar -xzf klarsicht-1.0.0.tar.gz
+cd klarsicht
+./install.sh
+```
+
+Restart KMail and choose **View → Headers → Klarsicht**.
+
+---
+
+## Enabling the Optional Forensics Filter (`kmail-mailmeta.py`)
+
+`kmail-mailmeta.py` is **already bundled inside the theme folder** — no extra download and **zero external Python packages** (Python 3 standard library only).
+
+- **100 % DKIM / OpenPGP / S/MIME safe:** Original headers and MIME body bytes are never touched or re-serialized; `X-MailMeta-*` headers are cleanly prepended at the top.
+- **Fast & offline-safe:** Every IP is cached locally for 30 days in `~/.cache/kmail-mailmeta/cache.sqlite`, with tight HTTP timeouts so KMail never stalls.
+- **No API key required:** Uses `ip-api.com` + `ipwho.is` + local VPN/Tor ASN heuristics out of the box.
+
+### Setup in KMail (60 seconds)
+
+1. Open **Settings → Configure Filters… → New**
+2. **Name:** `Klarsicht Forensics`
+3. **Filter Criteria:** *Match all messages*
+4. **Filter Actions:** **Pipe Through** → enter the full path:
+   - If installed via KDE Store: `/home/YOUR_USER/.local/share/messageviewer/themes/klarsicht/scripts/kmail-mailmeta.py`
+   - If installed via `./install.sh`: `/home/YOUR_USER/.local/bin/kmail-mailmeta.py`
+5. **Advanced tab:**
+   - Enable **Apply this filter to incoming messages** for automatic analysis.
+   - Optionally enable **Apply on manual filtering** and assign a keyboard shortcut (e.g. `Ctrl+Shift+M`) to enrich existing emails on demand.
+
+*(Recommended in KMail: also enable KMail's built-in cryptographic DKIM verification under **Settings → Configure KMail → Plugins → Message Viewer → DKIM Check**.)*
+
+### Optional: Higher-Precision VPN/Tor Detection (Free `ipapi.is` Key)
+
+For deep VPN, Tor, Proxy, and Abuse detection (1,000 free lookups/day, cached 30 days locally), you can register a free key at [ipapi.is](https://ipapi.is) and save it locally:
+
+```bash
+~/.local/bin/kmail-mailmeta.py --set-ipapi-key YOUR_FREE_KEY
+```
+
+*(Never share your key; it is stored only locally in `~/.config/kmail-mailmeta/config.json`.)*
+
+### CLI Options & Offline Mode
+
+```bash
+# Test a single IP lookup
+kmail-mailmeta.py --test-ip 52.101.84.100
+
+# Inspect generated headers for a raw .eml without modifying it
+kmail-mailmeta.py --dry-run < message.eml
+
+# Override output language (default: auto from system locale)
+kmail-mailmeta.py --lang en --dry-run < message.eml
+
+# Cache stats / clear cache
+kmail-mailmeta.py --cache-stats
+kmail-mailmeta.py --clear-cache
+```
+
+You can also run 100 % offline with a local MaxMind/DB-IP `.mmdb` file by editing `~/.config/kmail-mailmeta/config.json`:
+
+```json
+{
+  "mode": "offline",
+  "lang": "auto",
+  "ipapi_is_key": "",
+  "mmdb_path": "/path/to/GeoLite2-City.mmdb",
+  "lookup_all_hops": true
+}
+```
+
+---
+
+## Requirements
+
+- **KDE KMail** (KF6 / Qt 6 WebEngine)
+- For color country flags: any standard color emoji font such as `fonts-noto-color-emoji` (pre-installed on most Linux desktops)
+- For the optional companion filter: **Python 3.9+** (standard library only)
+
+---
+
+## Author & License
+
+Created by **Gerald Drißner** ([drissner.media](https://drissner.media)).
+Released under the **[MIT License](LICENSE)** — free to use, share, fork, and customize.

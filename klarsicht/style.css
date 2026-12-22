@@ -1,0 +1,843 @@
+/* ==========================================================================
+   Klarsicht v1.0 — KMail Grantlee / KTextTemplate Header Theme
+   Native KDE Plasma surfaces & font size + crisp adaptive semantic badge colors
+   ========================================================================== */
+
+:root {
+  /* Core KDE Plasma palette variables (provided automatically by KMail) */
+  --ks-bg: var(--kcolorscheme-background);
+  --ks-fg: var(--kcolorscheme-text);
+  --ks-muted: var(--kcolorscheme-text-disabled);
+  --ks-link: var(--kcolorscheme-text-link);
+  --ks-accent: var(--kcolorscheme-accent, var(--kcolorscheme-highlight));
+  --ks-highlight: var(--kcolorscheme-highlight);
+  --ks-highlight-fg: var(--kcolorscheme-highlight-text);
+
+  /* Adaptive semantic badge colors:
+     Mixing vivid hues with --ks-fg automatically yields luminous tones on Dark
+     themes and rich high-contrast tones on Light themes — never overridden by
+     unusual custom Plasma positive/neutral hues! */
+  --ks-ok-base: #2ecc71;
+  --ks-ok-fg: color-mix(in oklab, var(--ks-ok-base) 76%, var(--ks-fg) 24%);
+  --ks-teal-base: #14b8a6;
+  --ks-teal-fg: color-mix(in oklab, var(--ks-teal-base) 74%, var(--ks-fg) 26%);
+  --ks-sky-base: #38bdf8;
+  --ks-sky-fg: color-mix(in oklab, var(--ks-sky-base) 74%, var(--ks-fg) 26%);
+  --ks-net-base: #818cf8;
+  --ks-net-fg: color-mix(in oklab, var(--ks-net-base) 72%, var(--ks-fg) 28%);
+  --ks-violet-base: #a78bfa;
+  --ks-violet-fg: color-mix(in oklab, var(--ks-violet-base) 74%, var(--ks-fg) 26%);
+  --ks-warn-base: #f59e0b;
+  --ks-warn-fg: color-mix(in oklab, var(--ks-warn-base) 78%, var(--ks-fg) 22%);
+  --ks-err-base: #ef4444;
+  --ks-err-fg: color-mix(in oklab, var(--ks-err-base) 76%, var(--ks-fg) 24%);
+
+  /* Pure neutral surfaces derived strictly from Plasma background + text */
+  --ks-card-bg: color-mix(in oklab, var(--ks-bg) 94%, var(--ks-fg) 6%);
+  --ks-meta-bg: color-mix(in oklab, var(--ks-bg) 91%, var(--ks-fg) 9%);
+  --ks-tech-bg: color-mix(in oklab, var(--ks-bg) 96%, var(--ks-fg) 4%);
+  --ks-chip-bg: color-mix(in oklab, var(--ks-bg) 90%, var(--ks-fg) 10%);
+  --ks-border: color-mix(in oklab, var(--ks-fg) 15%, transparent);
+  --ks-border-soft: color-mix(in oklab, var(--ks-fg) 9%, transparent);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--ks-bg);
+  color: var(--ks-fg);
+}
+
+/* Scope box-sizing strictly inside our header wrapper
+   so HTML emails inside #kmailContent stay completely untouched. */
+#ks-header-wrapper,
+#ks-header-wrapper * {
+  box-sizing: border-box;
+}
+
+/* Inherit KDE Plasma / KMail's exact configured font family & point size from body */
+#ks-header-wrapper {
+  font-family: inherit;
+  font-size: 1em;
+  line-height: 1.48;
+  color: var(--ks-fg);
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  background: var(--ks-bg);
+}
+
+/* Full-width Edge-to-Edge Header Block (like KDE Standard Grantlee) */
+.ks-card {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0;
+  background: var(--ks-card-bg);
+  border: none;
+  border-bottom: 1px solid var(--ks-border);
+}
+
+/* Subtle single-color top hairline matching Plasma highlight */
+.ks-accent-bar {
+  height: 2px;
+  width: 100%;
+  background: var(--ks-highlight);
+  opacity: 0.68;
+}
+
+/* ---------- Top Row: Subject & Date ---------- */
+.ks-top-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 16px 9px 16px;
+  border-bottom: 1px solid var(--ks-border-soft);
+}
+
+.ks-subject {
+  font-size: 1.24em;
+  font-weight: 650;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  color: var(--ks-fg);
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ks-date-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 0 auto;
+  font-size: 0.92em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ks-muted);
+  background: color-mix(in oklab, var(--ks-fg) 5%, transparent);
+  border: 1px solid var(--ks-border-soft);
+  border-radius: 999px;
+  padding: 2px 10px;
+  white-space: nowrap;
+}
+
+.ks-ico {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.ks-ico-date {
+  opacity: 0.8;
+}
+
+/* ---------- Main Row: Avatar + Compact Auto-Fit Address Grid ---------- */
+.ks-main-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 16px 13px 16px;
+}
+
+.ks-avatar-col {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding-top: 2px;
+}
+
+.ks-avatar-frame {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ks-bg);
+  border: 1px solid var(--ks-border);
+  color: var(--ks-muted);
+}
+
+.ks-avatar-has-face {
+  border-color: color-mix(in oklab, var(--ks-sky-base) 55%, var(--ks-border));
+}
+
+.ks-avatar-img,
+.ks-avatar-fallback-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ks-avatar-tag {
+  font-size: 0.78em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ks-sky-fg);
+  background: color-mix(in oklab, var(--ks-sky-base) 14%, var(--ks-bg));
+  border: 1px solid color-mix(in oklab, var(--ks-sky-base) 30%, transparent);
+  border-radius: 999px;
+  padding: 1px 7px;
+  line-height: 1.3;
+}
+
+/* Auto-sizing 2-column CSS Grid: ZERO wasted gap between avatar and Von:/An:,
+   top-aligned so multi-line Reply-To labels stay cleanly on the first line! */
+.ks-addresses {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 7px 10px;
+  align-items: start;
+}
+
+.ks-addr-row {
+  display: contents;
+}
+
+.ks-addr-label {
+  text-align: right;
+  font-size: 0.94em;
+  font-weight: 600;
+  color: var(--ks-muted);
+  white-space: nowrap;
+  padding-top: 2px;
+  user-select: none;
+}
+
+.ks-addr-value {
+  min-width: 0;
+  font-size: 1em;
+  line-height: 1.55;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  color: var(--ks-fg);
+}
+
+/* Von: Variante A — soft matte silver-inverse (eye-friendly on Dark, refined charcoal on Light) */
+.ks-from-primary a {
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 650;
+  color: var(--ks-bg) !important;
+  background: color-mix(in oklab, var(--ks-fg) 73%, var(--ks-bg));
+  border: 1px solid color-mix(in oklab, var(--ks-fg) 22%, transparent);
+  border-radius: 6px;
+  padding: 1px 10px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.ks-from-primary a:hover {
+  background: var(--ks-highlight);
+  color: var(--ks-highlight-fg) !important;
+}
+
+.ks-chip-list {
+  color: var(--ks-muted);
+}
+
+/* An / Kopie / Antwort an: deep recessed contrast surface */
+.ks-chip-list a {
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 500;
+  color: var(--ks-fg) !important;
+  background: var(--ks-bg);
+  border: 1px solid var(--ks-border);
+  border-radius: 6px;
+  padding: 1px 9px;
+  margin: 1px 2px 1px 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.ks-chip-list a:hover {
+  background: var(--ks-highlight);
+  border-color: var(--ks-highlight);
+  color: var(--ks-highlight-fg) !important;
+}
+
+.ks-org-chip {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 0.94em;
+  color: var(--ks-muted);
+  background: color-mix(in oklab, var(--ks-fg) 5%, transparent);
+  border-radius: 5px;
+  padding: 1px 7px;
+}
+
+.ks-vcard-link {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 0.92em;
+  font-weight: 600;
+  color: var(--ks-link) !important;
+  text-decoration: none;
+}
+
+.ks-vcard-link:hover {
+  text-decoration: underline;
+}
+
+.ks-resent-inline {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 0.94em;
+  color: var(--ks-muted);
+}
+
+.ks-list-chip {
+  display: inline-block;
+  font-family: ui-monospace, "JetBrains Mono", "Hack", "Noto Sans Mono", monospace;
+  font-size: 0.92em;
+  color: var(--ks-fg);
+  background: var(--ks-chip-bg);
+  border: 1px solid var(--ks-border-soft);
+  border-radius: 5px;
+  padding: 1px 8px;
+}
+
+/* ---------- Spoofing / High-Priority Alert Strip ---------- */
+.ks-alert-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--ks-border-soft);
+  font-size: 0.94em;
+  line-height: 1.4;
+}
+
+.ks-alert-warn {
+  color: var(--ks-warn-fg);
+  background: color-mix(in oklab, var(--ks-warn-fg) 13%, var(--ks-bg));
+  border-left: 3px solid var(--ks-warn-fg);
+}
+
+/* ---------- Meta & Security Badges Bar ---------- */
+.ks-meta-bar {
+  padding: 9px 16px;
+  background: var(--ks-meta-bg);
+  border-top: 1px solid var(--ks-border-soft);
+}
+
+.ks-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.ks-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.88em;
+  font-weight: 600;
+  line-height: 1.35;
+  border-radius: 999px;
+  padding: 2px 10px;
+  border: 1px solid transparent;
+  text-decoration: none;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+.ks-flag {
+  font-family: "Noto Color Emoji", "Twemoji Mozilla", "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+  font-size: 1.05em;
+  line-height: 1;
+  flex: 0 0 auto;
+  display: inline-block;
+}
+
+.ks-pill-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 30ch;
+  display: inline-block;
+}
+
+/* Harmonious adaptive semantic pills (auto-balanced for both Dark & Light Plasma!) */
+.ks-pill-ok {
+  color: var(--ks-ok-fg);
+  background: color-mix(in oklab, var(--ks-ok-base) 14%, var(--ks-bg));
+  border-color: color-mix(in oklab, var(--ks-ok-base) 34%, transparent);
+}
+
+.ks-pill-teal {
+  color: var(--ks-teal-fg);
+  background: color-mix(in oklab, var(--ks-teal-base) 14%, var(--ks-bg));
+  border-color: color-mix(in oklab, var(--ks-teal-base) 34%, transparent);
+}
+
+.ks-pill-warn {
+  color: var(--ks-warn-fg);
+  background: color-mix(in oklab, var(--ks-warn-base) 15%, var(--ks-bg));
+  border-color: color-mix(in oklab, var(--ks-warn-base) 36%, transparent);
+}
+
+.ks-pill-err {
+  color: var(--ks-err-fg);
+  background: color-mix(in oklab, var(--ks-err-base) 15%, var(--ks-bg));
+  border-color: color-mix(in oklab, var(--ks-err-base) 38%, transparent);
+}
+
+.ks-pill-info {
+  color: var(--ks-sky-fg);
+  background: color-mix(in oklab, var(--ks-sky-base) 14%, var(--ks-bg));
+  border-color: color-mix(in oklab, var(--ks-sky-base) 34%, transparent);
+}
+
+.ks-pill-net {
+  color: var(--ks-net-fg);
+  background: color-mix(in oklab, var(--ks-net-base) 14%, var(--ks-bg));
+  border-color: color-mix(in oklab, var(--ks-net-base) 34%, transparent);
+}
+
+.ks-pill-time {
+  color: color-mix(in oklab, var(--ks-fg) 84%, var(--ks-muted));
+  background: color-mix(in oklab, var(--ks-fg) 6%, var(--ks-bg));
+  border-color: var(--ks-border);
+  font-weight: 500;
+}
+
+.ks-pill-muted {
+  color: var(--ks-muted);
+  background: color-mix(in oklab, var(--ks-fg) 5%, var(--ks-bg));
+  border-color: var(--ks-border-soft);
+  font-weight: 500;
+}
+
+.ks-pill-xmpp {
+  color: var(--ks-violet-fg) !important;
+  background: color-mix(in oklab, var(--ks-violet-base) 14%, var(--ks-bg));
+  border-color: color-mix(in oklab, var(--ks-violet-base) 36%, transparent);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.ks-pill-xmpp:hover {
+  background: var(--ks-highlight);
+  border-color: var(--ks-highlight);
+  color: var(--ks-highlight-fg) !important;
+}
+
+.ks-pill-client {
+  color: color-mix(in oklab, var(--ks-fg) 88%, var(--ks-sky-base));
+  background: color-mix(in oklab, var(--ks-sky-base) 8%, var(--ks-bg));
+  border-color: color-mix(in oklab, var(--ks-sky-base) 22%, var(--ks-border));
+  font-weight: 500;
+}
+
+.ks-pill-unsub {
+  color: var(--ks-warn-fg) !important;
+  background: color-mix(in oklab, var(--ks-warn-base) 13%, var(--ks-bg));
+  border-color: color-mix(in oklab, var(--ks-warn-base) 34%, transparent);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.ks-pill-unsub:hover {
+  background: var(--ks-warn-base);
+  border-color: var(--ks-warn-base);
+  color: #111111 !important;
+}
+
+/* ---------- Collapsible Technical Details (<details>) ---------- */
+.ks-details {
+  border-top: 1px solid var(--ks-border-soft);
+  background: var(--ks-tech-bg);
+}
+
+.ks-details-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 16px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 0.92em;
+  color: var(--ks-muted);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ks-details-summary::-webkit-details-marker {
+  display: none;
+}
+
+.ks-details-summary:hover {
+  background: color-mix(in oklab, var(--ks-fg) 5%, transparent);
+  color: var(--ks-fg);
+}
+
+.ks-summary-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.ks-ico-server {
+  color: var(--ks-muted);
+}
+
+.ks-server-preview {
+  font-family: ui-monospace, "JetBrains Mono", "Hack", "Noto Sans Mono", monospace, "Noto Color Emoji", "Twemoji Mozilla", "Apple Color Emoji", "Segoe UI Emoji";
+  font-size: 0.94em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+
+.ks-summary-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  font-weight: 600;
+  color: var(--ks-fg);
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: var(--ks-chip-bg);
+  border: 1px solid var(--ks-border-soft);
+}
+
+.ks-details-summary:hover .ks-summary-toggle {
+  border-color: var(--ks-border);
+}
+
+.ks-chevron {
+  width: 1em;
+  height: 1em;
+  transition: transform 0.18s ease;
+}
+
+.ks-details[open] .ks-chevron {
+  transform: rotate(180deg);
+}
+
+.ks-tech-panel {
+  padding: 12px 16px 14px 16px;
+  border-top: 1px dashed var(--ks-border);
+  background: var(--ks-bg);
+}
+
+.ks-tech-section-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.88em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ks-muted);
+  margin: 14px 0 8px 0;
+  padding: 5px 10px;
+  border-radius: 5px;
+  border-left: 3px solid var(--ks-border);
+  background: color-mix(in oklab, var(--ks-fg) 4%, var(--ks-bg));
+}
+
+.ks-tech-section-title:first-child {
+  margin-top: 0;
+}
+
+.ks-sec-origin {
+  color: var(--ks-sky-fg);
+  border-left-color: var(--ks-sky-base);
+  background: color-mix(in oklab, var(--ks-sky-base) 10%, var(--ks-bg));
+}
+
+.ks-sec-security {
+  color: var(--ks-ok-fg);
+  border-left-color: var(--ks-ok-base);
+  background: color-mix(in oklab, var(--ks-ok-base) 10%, var(--ks-bg));
+}
+
+.ks-sec-meta {
+  color: var(--ks-violet-fg);
+  border-left-color: var(--ks-violet-base);
+  background: color-mix(in oklab, var(--ks-violet-base) 10%, var(--ks-bg));
+}
+
+.ks-tech-grid {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 7px 14px;
+  align-items: baseline;
+  font-size: 0.92em;
+}
+
+.ks-tech-key {
+  font-weight: 650;
+  color: var(--ks-muted);
+  white-space: nowrap;
+  text-align: right;
+  padding-top: 1px;
+}
+
+.ks-tech-val {
+  color: var(--ks-fg);
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  line-height: 1.48;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--ks-border-soft);
+}
+
+.ks-tech-grid > .ks-tech-val:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.ks-tech-warn {
+  color: var(--ks-warn-fg);
+  font-weight: 600;
+}
+
+.ks-mono {
+  font-family: ui-monospace, "JetBrains Mono", "Hack", "Noto Sans Mono", monospace, "Noto Color Emoji", "Twemoji Mozilla", "Apple Color Emoji", "Segoe UI Emoji";
+  font-size: 0.94em;
+}
+
+.ks-tech-link {
+  color: var(--ks-link) !important;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.ks-tech-link:hover {
+  text-decoration: underline;
+}
+
+.ks-filter-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin-top: 14px;
+  padding: 8px 11px;
+  border-radius: 6px;
+  border: 1px dashed var(--ks-border);
+  background: color-mix(in oklab, var(--ks-sky-base) 6%, var(--ks-bg));
+  color: var(--ks-muted);
+  font-size: 0.88em;
+  line-height: 1.45;
+}
+
+.ks-filter-tip code {
+  font-family: ui-monospace, "JetBrains Mono", "Hack", "Noto Sans Mono", monospace;
+  font-size: 0.94em;
+  color: var(--ks-fg);
+}
+
+/* ---------- Attachments Row (Multilingual Pure-CSS Attachment Count!) ---------- */
+.ks-attachments {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 7px;
+  padding: 9px 16px 10px 16px;
+  border-top: 1px solid var(--ks-border-soft);
+  background: var(--ks-card-bg);
+  font-size: 0.96em;
+  counter-reset: ks-att 0;
+}
+
+.ks-att-ico {
+  order: -2;
+  color: var(--ks-muted);
+}
+
+/* Uses KMail's native localized label (works in all 40+ KDE languages!) */
+.ks-attachments::after {
+  content: counter(ks-att) " " attr(data-att-label);
+  order: -1;
+  font-weight: 600;
+  color: var(--ks-muted);
+  white-space: nowrap;
+}
+
+/* Clean singular for 1 attachment in English and German */
+#ks-header-wrapper[data-lang="en"] .ks-attachments:not(:has(#attachmentInjectionPoint div:nth-of-type(2) a[href])):not(:has(#attachmentInjectionPoint a[href] ~ a[href]))::after {
+  content: counter(ks-att) " Attachment:";
+}
+
+#ks-header-wrapper[data-lang="de"] .ks-attachments:not(:has(#attachmentInjectionPoint div:nth-of-type(2) a[href])):not(:has(#attachmentInjectionPoint a[href] ~ a[href]))::after {
+  content: counter(ks-att) " Anhang:";
+}
+
+#attachmentInjectionPoint {
+  order: 1;
+  flex: 1 0 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+#attachmentInjectionPoint a[href] {
+  counter-increment: ks-att 1;
+}
+
+#attachmentInjectionPoint > div {
+  background: transparent !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#attachmentInjectionPoint > div > div,
+#attachmentInjectionPoint > div > div > div {
+  display: inline-flex;
+  align-items: center;
+  float: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+#attachmentInjectionPoint span {
+  display: inline-flex;
+  align-items: center;
+  border: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#attachmentInjectionPoint a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  font-weight: 500;
+  color: var(--ks-fg) !important;
+  background: var(--ks-chip-bg);
+  border: 1px solid var(--ks-border);
+  border-radius: 7px;
+  padding: 3px 10px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+#attachmentInjectionPoint a:hover {
+  background: var(--ks-highlight);
+  border-color: var(--ks-highlight);
+  color: var(--ks-highlight-fg) !important;
+}
+
+#attachmentInjectionPoint img {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+}
+
+/* ---------- Spam Status Row ---------- */
+.ks-spam-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--ks-border-soft);
+  background: color-mix(in oklab, var(--ks-warn-fg) 8%, var(--ks-bg));
+  font-size: 0.94em;
+}
+
+.ks-spam-label {
+  font-weight: 600;
+  color: var(--ks-warn-fg);
+  white-space: nowrap;
+}
+
+.ks-spam-value {
+  color: var(--ks-fg);
+}
+
+/* ---------- Mail Content Area (#kmailContent) ---------- */
+/* Gentle, non-destructive layout: does NOT override colors or fonts of HTML emails! */
+#kmailContent {
+  padding: 12px 16px 20px 16px;
+}
+
+#kmailContent img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Cohesive styling for KMail's native OpenPGP / S/MIME & info banners */
+#kmailContent div.inlineMessagePositive,
+#kmailContent div.inlineMessageInformation,
+#kmailContent div.inlineMessageWarning,
+#kmailContent div.inlineMessageError {
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+#kmailContent table.signOkKeyOk,
+#kmailContent table.signWarn,
+#kmailContent table.signErr,
+#kmailContent table.encr {
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+#kmailContent table.signOkKeyOk tr.signOkKeyOkH > td,
+#kmailContent table.encr tr.encrH > td {
+  background: color-mix(in oklab, var(--ks-ok-base) 14%, var(--ks-bg)) !important;
+  color: var(--ks-ok-fg) !important;
+  padding: 9px 12px;
+  border-left: 3px solid var(--ks-ok-base);
+}
+
+#kmailContent table.signWarn tr.signWarnH > td {
+  background: color-mix(in oklab, var(--ks-warn-base) 15%, var(--ks-bg)) !important;
+  color: var(--ks-warn-fg) !important;
+  padding: 9px 12px;
+  border-left: 3px solid var(--ks-warn-base);
+}
+
+#kmailContent table.signErr tr.signErrH > td {
+  background: color-mix(in oklab, var(--ks-err-base) 15%, var(--ks-bg)) !important;
+  color: var(--ks-err-fg) !important;
+  padding: 9px 12px;
+  border-left: 3px solid var(--ks-err-base);
+}
+
+#kmailContent table.signOkKeyOk tr.signOkKeyOkB > td,
+#kmailContent table.signWarn tr.signWarnB > td,
+#kmailContent table.signErr tr.signErrB > td,
+#kmailContent table.encr tr.encrB > td {
+  padding: 10px 4px;
+}
+
+/* ---------- Print Mode ---------- */
+@media print {
+  #ks-header-wrapper {
+    padding: 0 0 8px 0;
+  }
+  .ks-card {
+    border: 1px solid #bbb;
+    background: #fff;
+  }
+  .ks-details {
+    display: none;
+  }
+}
