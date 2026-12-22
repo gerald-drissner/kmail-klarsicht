@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 — 2026-12-22
+
+- **2-Click KMail Filter Import (`--export-filter`):** Added `kmail-mailmeta.py --export-filter` and updated `install.sh` to automatically generate a personalized, ready-to-import `~/klarsicht-kmail-filter.ini` (with exact `$HOME` path, `Match all messages`, `Pipe Through`, `StopProcessingHere=false` so existing filters keep running, incoming + manual filtering, and `Ctrl+Shift+M` shortcut).
+- **Clearer Setup Guides:** Simplified cross-distro copy-paste setup instructions in `README.md`, `README.de.md`, `klarsicht/README.md`, the subtle Details panel tip, and the KDE Store description.
+- **Official Vector Logo:** Added the Klarsicht "Kristall-Kuvert" vector logo (`assets/klarsicht-logo.svg` & `assets/klarsicht-logo.png`).
+
 ## 1.0.0 — 2026-12-22
 
 Initial public release of **Klarsicht** for KDE KMail (KF6 / Qt 6).

@@ -78,7 +78,7 @@ cd kmail-klarsicht
 Or from a downloaded release tarball:
 
 ```bash
-tar -xzf klarsicht-1.0.0.tar.gz
+tar -xzf klarsicht-1.0.1.tar.gz
 cd klarsicht
 ./install.sh
 ```
@@ -87,56 +87,64 @@ Restart KMail and choose **View → Headers → Klarsicht**.
 
 ---
 
-## Enabling the Optional Forensics Script (`kmail-mailmeta.py`) — Step-by-Step
+## Enabling the Optional Forensics Script (`kmail-mailmeta.py`) — Works on All Linux Distros
 
-The Klarsicht theme works on its own right after installation. To also unlock **color country flags**, **full hop routes** (`🇺🇸 US → 🇮🇪 IE → 🇩🇪 DE`), **VPN / Tor detection**, **Post-Quantum TLS chain checks**, **DKIM key strength**, **transit time**, **foreign timezone radar**, **anti-spoofing warnings**, and **80+ mail providers**, enable the companion script in **2 quick steps**.
+The Klarsicht theme works on its own right after installation. To also unlock **color country flags**, **full hop routes** (`🇺🇸 US → 🇮🇪 IE → 🇩🇪 DE`), **VPN / Tor detection**, **Post-Quantum TLS chain checks**, **DKIM key strength**, **transit time**, **foreign timezone radar**, **anti-spoofing warnings**, and **80+ mail providers**, activate the bundled script in **30 seconds**.
 
-You do **not** need to download anything extra, install Python packages (`pip`), or sign up for an API key — `kmail-mailmeta.py` is **already bundled inside the theme folder** and uses only the Python 3 standard library.
+You do **not** need extra downloads, `pip` packages, or an API key — `kmail-mailmeta.py` is **already included in the theme folder** and uses only the Python 3 standard library.
 
-### Step 1 — Make the Script Executable & Copy Its Exact Path
+### Fastest Way: 1 Command + 2-Click Automatic Filter Import (Recommended)
 
-Open a terminal (Konsole) and paste these two lines:
+1. **Run this single command in Konsole / Terminal** (copy & paste — works on Ubuntu, Kubuntu, Fedora, Arch, openSUSE, Debian, Manjaro, NixOS, etc.):
+   ```bash
+   bash ~/.local/share/messageviewer/themes/klarsicht/install.sh
+   ```
+   *(If you cloned from GitHub instead of installing via KDE Store, simply run `./install.sh` inside the repo.)*
 
-- **If you installed Klarsicht via the KDE Store (1-Click):**
-  ```bash
-  chmod +x ~/.local/share/messageviewer/themes/klarsicht/scripts/kmail-mailmeta.py
-  realpath ~/.local/share/messageviewer/themes/klarsicht/scripts/kmail-mailmeta.py
-  ```
-- **If you installed Klarsicht via `./install.sh` (GitHub):**
-  ```bash
-  realpath ~/.local/bin/kmail-mailmeta.py
-  ```
+   This installs `~/.local/bin/kmail-mailmeta.py` and automatically generates a ready-to-import KMail filter file at **`~/klarsicht-kmail-filter.ini`** with your exact home path pre-filled.
 
-Copy the path printed in your terminal (for example `/home/alex/.local/share/messageviewer/themes/klarsicht/scripts/kmail-mailmeta.py`).
+2. **Import the filter into KMail (2 clicks):**
+   - Open **Settings → Configure Filters…** *(DE: Einstellungen → Filter einrichten…)*
+   - Click **Import…** *(Importieren…)* → choose **KMail filters** *(KMail-Filter)*
+   - Select **`klarsicht-kmail-filter.ini`** in your home folder → click **OK**!
 
-### Step 2 — Connect It as a KMail Filter (Click by Click)
+   Everything is pre-configured automatically: *Match all messages*, *Pipe Through* with your exact path, incoming + manual filtering, shortcut `Ctrl+Shift+M`, and *Stop processing here* disabled so your other mail sorting filters keep working!
 
-1. In KMail, open **Settings → Configure Filters…** *(German: Einstellungen → Filter einrichten…)*
-2. Click **New** *(Neu)* at the bottom left and name the filter **`Klarsicht Forensics`**.
-3. Under **Filter Criteria** *(Filterkriterien)*, select **Match all messages** *(Auf alle Nachrichten anwenden)*.
-4. Under **Filter Actions** *(Filteraktionen)*, pick **Pipe Through** *(Durch Programm leiten)* from the dropdown and **paste the exact path** from Step 1 into the text field.
-5. Open the **Advanced** tab *(Erweitert)*:
-   - Check **Apply this filter to incoming messages** *(Auf eingehende Nachrichten anwenden)* — every new email will now be analyzed automatically.
-   - Check **Apply this filter on manual filtering** *(Auf manuelle Filterung anwenden)* and assign a **Shortcut** *(Tastenkürzel)* such as `Ctrl+Shift+M` so you can also analyze older emails with one keypress.
-6. Click **OK** to save.
+3. **Test immediately (2 seconds):**
+   Select any email in KMail and press **`Ctrl+Shift+M`** (or **Message → Apply Filter → Klarsicht Forensics**). Country flags, hop route, VPN/Tor badge, and delivery time appear right away!
 
-### Step 3 — Test It Immediately (2 Seconds)
+<details>
+<summary><strong>Alternative: Create the KMail Filter Manually (Click by Click)</strong></summary>
 
-Click any email in your inbox and press your shortcut (or choose **Message → Apply Filter → Klarsicht Forensics**). Country flags, hop route, network/VPN badge, and delivery time appear instantly!
+1. Copy your exact script path from a terminal:
+   ```bash
+   realpath ~/.local/bin/kmail-mailmeta.py
+   ```
+2. In KMail, open **Settings → Configure Filters…** *(DE: Einstellungen → Filter einrichten…)*
+3. Click **New** *(Neu)* at the bottom left and name it **`Klarsicht Forensics`**.
+4. Under **Filter Criteria** *(Filterkriterien)*, select **Match all messages** *(Auf alle Nachrichten anwenden)*.
+5. Under **Filter Actions** *(Filteraktionen)*, pick **Pipe Through** *(Durch Programm leiten)* and paste the path from step 1.
+6. Open the **Advanced** tab *(Erweitert)*:
+   - Check **Apply this filter to incoming messages** *(Auf eingehende Nachrichten anwenden)*
+   - Check **Apply this filter on manual filtering** *(Auf manuelle Filterung anwenden)* and assign a shortcut like `Ctrl+Shift+M`
+   - **Uncheck** *If this filter matches, stop processing here* *(Bei Zutreffen dieses Filters Bearbeitung hier anhalten)* so your other sorting filters still run!
+7. Click **OK** to save.
 
-> **Is it safe?** Yes — 100 % **DKIM, OpenPGP & S/MIME safe**. The script never alters original headers or message body bytes; it only prepends `X-MailMeta-*` headers. Every IP is cached locally for 30 days in `~/.cache/kmail-mailmeta/cache.sqlite`, with short timeouts so KMail never hangs even offline.
+</details>
+
+> **Is it safe?** Yes — **100 % DKIM, OpenPGP & S/MIME safe**. The script never alters original headers or message body bytes; it only prepends `X-MailMeta-*` headers. Every IP is cached locally for 30 days in `~/.cache/kmail-mailmeta/cache.sqlite`, with short timeouts so KMail never hangs even offline.
 
 *(Recommended bonus in KMail: also turn on KMail's built-in cryptographic DKIM check under **Settings → Configure KMail → Plugins → Message Viewer → DKIM Check**.)*
 
 ### Optional: Even Deeper VPN / Tor Detection (Free `ipapi.is` Key)
 
-Out of the box, Klarsicht works without any API key (using `ip-api.com`, `ipwho.is`, and local VPN/Tor ASN heuristics). If you want deeper commercial VPN, Tor, Proxy, and Abuse detection (1,000 free lookups/day, cached locally for 30 days), grab a free key at [ipapi.is](https://ipapi.is) and save it locally with one command:
+Out of the box, Klarsicht works without any API key (using `ip-api.com`, `ipwho.is`, and local VPN/Tor ASN heuristics). For deeper commercial VPN, Tor, Proxy, and Abuse detection (1,000 free lookups/day, cached locally for 30 days), get a free key at [ipapi.is](https://ipapi.is) and save it locally with one command:
 
 ```bash
-~/.local/share/messageviewer/themes/klarsicht/scripts/kmail-mailmeta.py --set-ipapi-key YOUR_FREE_KEY
+~/.local/bin/kmail-mailmeta.py --set-ipapi-key YOUR_FREE_KEY
 ```
 
-*(If installed via `./install.sh`, you can also call `~/.local/bin/kmail-mailmeta.py --set-ipapi-key YOUR_FREE_KEY`. Your key stays strictly local in `~/.config/kmail-mailmeta/config.json`.)*
+*(Your key stays strictly local in `~/.config/kmail-mailmeta/config.json`.)*
 
 ### CLI Options & Offline Mode
 

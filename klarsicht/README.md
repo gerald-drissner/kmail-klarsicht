@@ -1,27 +1,25 @@
-# Klarsicht — KMail Header Theme (v1.0.0)
+# Klarsicht — KMail Header Theme (v1.0.1)
 
 Author: Gerald Drißner (drissner.media) · Source: https://github.com/gerald-drissner/kmail-klarsicht · License: MIT
 
-## Quick Setup for the Optional Forensics Filter (`kmail-mailmeta.py`)
+## 30-Second Setup for the Optional Forensics Script (`kmail-mailmeta.py`)
 
-The Klarsicht theme already works out of the box (SPF, DKIM, DMARC, ARC, BIMI, TLS, S/MIME & OpenPGP, spam radar, clickable unsubscribe, attachment counter, Face/X-Face, XMPP/Matrix, and color-coded Details).
+No extra download, no `pip` packages, no API key required — works on all Linux distros (Python 3 stdlib only, 100 % DKIM/OpenPGP/S/MIME safe).
 
-To unlock **country flags, full hop routes, VPN/Tor detection, Post-Quantum TLS chain inspection, DKIM key strength, transit time, foreign sender timezone, anti-spoofing, and 80+ providers**, connect the bundled zero-dependency Python script in KMail:
+### English (2-Click Automatic Filter Import)
+1. Run this one command in a terminal:
+   ```bash
+   bash ~/.local/share/messageviewer/themes/klarsicht/install.sh
+   ```
+   This installs `~/.local/bin/kmail-mailmeta.py` and creates `~/klarsicht-kmail-filter.ini` with your exact home path.
+2. In KMail: **Settings → Configure Filters… → Import… → KMail filters** → select `~/klarsicht-kmail-filter.ini` → **OK**.
+3. Test on any email with **`Ctrl+Shift+M`**!
 
-### English
-1. Open **Settings → Configure Filters… → New**
-2. **Criteria:** *Match all messages*
-3. **Action:** **Pipe Through** → `/home/YOUR_USER/.local/share/messageviewer/themes/klarsicht/scripts/kmail-mailmeta.py`
-4. **Advanced:** Enable *Apply to incoming messages* (and optionally assign a shortcut for manual runs).
-5. Optional free `ipapi.is` key for deepest VPN/Tor detection:
-   `~/.local/share/messageviewer/themes/klarsicht/scripts/kmail-mailmeta.py --set-ipapi-key YOUR_KEY`
-
-### Deutsch
-1. **Einstellungen → Filter einrichten → Neu**
-2. **Filterkriterien:** *Auf alle Nachrichten anwenden*
-3. **Filteraktionen:** **Durch Programm leiten** → `/home/DEIN_USER/.local/share/messageviewer/themes/klarsicht/scripts/kmail-mailmeta.py`
-4. **Erweitert:** *Auf eingehende Nachrichten anwenden* aktivieren (und optional Tastenkürzel für manuelle Prüfung vergeben).
-5. Optional kostenloser `ipapi.is`-Key für tiefste VPN-/Tor-Erkennung:
-   `~/.local/share/messageviewer/themes/klarsicht/scripts/kmail-mailmeta.py --set-ipapi-key DEIN_KEY`
-
-*(DKIM/OpenPGP/S/MIME safe: original headers and body bytes are never modified; `X-MailMeta-*` headers are only prepended.)*
+### Deutsch (2-Klick-Filterimport)
+1. Diesen einen Befehl im Terminal ausführen:
+   ```bash
+   bash ~/.local/share/messageviewer/themes/klarsicht/install.sh
+   ```
+   Installiert `~/.local/bin/kmail-mailmeta.py` und erzeugt `~/klarsicht-kmail-filter.ini` mit deinem genauen Pfad.
+2. In KMail: **Einstellungen → Filter einrichten… → Importieren… → KMail-Filter** → `~/klarsicht-kmail-filter.ini` wählen → **OK**.
+3. An beliebiger E-Mail sofort testen mit **`Strg+Umschalt+M`**!

@@ -40,7 +40,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 CACHE_DIR = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "kmail-mailmeta"
 CONFIG_DIR = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "kmail-mailmeta"
@@ -1690,12 +1690,41 @@ def enrich_raw_email(raw: bytes, cfg: Dict[str, Any]) -> bytes:
     return prefix + cleaned_headers + rest
 
 
+def generate_kmail_filter_ini(script_path: str, lang: str = "en") -> str:
+    """Generates a ready-to-import KMail filter file (FilterImporterExporter KConfig format)."""
+    name = "Klarsicht Forensik" if lang == "de" else "Klarsicht Forensics"
+    return (
+        "[General]\n"
+        "filters=1\n"
+        "\n"
+        "[Filter #0]\n"
+        "Applicability=0\n"
+        "AutomaticName=false\n"
+        "ConfigureShortcut=true\n"
+        "ConfigureToolbar=false\n"
+        "Enabled=true\n"
+        "Icon=security-high\n"
+        "Shortcut=Ctrl+Shift+M\n"
+        "StopProcessingHere=false\n"
+        f"ToolbarName={name}\n"
+        f"action-args-0={script_path}\n"
+        "action-name-0=filter app\n"
+        "actions=1\n"
+        "apply-on=check-mail,manual-filtering\n"
+        "identifier=klarsicht-forensics-v1\n"
+        f"name={name}\n"
+        "operator=all\n"
+        "rules=0\n"
+    )
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Klarsicht companion filter for KDE KMail (GeoIP flags, VPN/Tor, Hops, PQ-TLS, DKIM, Transit, Anti-Spoofing)")
     ap.add_argument("--test-ip", help="Test IP lookup (prints JSON result and exits)")
     ap.add_argument("--dry-run", action="store_true", help="Read email from stdin and print only generated X-MailMeta-* headers")
     ap.add_argument("--offline", action="store_true", help="Offline mode (SQLite cache / local MMDB only, no HTTP requests)")
     ap.add_argument("--lang", choices=["auto", "de", "en"], help="Override output language (default: auto from system locale)")
+    ap.add_argument("--export-filter", nargs="?", const=str(Path.home() / "klarsicht-kmail-filter.ini"), metavar="PATH", help="Export a ready-to-import KMail filter file (default: ~/klarsicht-kmail-filter.ini)")
     ap.add_argument("--cache-stats", action="store_true", help="Show local SQLite cache statistics")
     ap.add_argument("--clear-cache", action="store_true", help="Clear local SQLite IP cache")
     ap.add_argument("--set-ipapi-key", help="Save a free ipapi.is API key into ~/.config/kmail-mailmeta/config.json and clear cache")
@@ -1706,6 +1735,20 @@ def main() -> int:
         cfg["mode"] = "offline"
     if args.lang:
         cfg["lang"] = args.lang
+
+    if args.export_filter:
+        out_path = Path(args.export_filter).expanduser()
+        script_real = str(Path(__file__).resolve())
+        lang = resolve_lang(cfg)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(generate_kmail_filter_ini(script_real, lang), encoding="utf-8")
+        if lang == "de":
+            print(f"✓ KMail-Filterdatei erstellt: {out_path}")
+            print("  In KMail importieren: Einstellungen → Filter einrichten… → Importieren… → KMail-Filter → Datei auswählen → OK")
+        else:
+            print(f"✓ KMail filter file created: {out_path}")
+            print("  Import in KMail: Settings → Configure Filters… → Import… → KMail filters → pick file → OK")
+        return 0
 
     if args.set_ipapi_key is not None:
         CONFIG_DIR.mkdir(parents=True, exist_ok=True)
