@@ -1752,14 +1752,20 @@ def main() -> int:
 
     if args.set_ipapi_key is not None:
         CONFIG_DIR.mkdir(parents=True, exist_ok=True)
-        cfg["ipapi_is_key"] = args.set_ipapi_key.strip()
+        cfg["ipapi_is_key"] = args.set_ipapi_key.strip().strip("'\"")
         CONFIG_FILE.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         conn = init_cache()
         if conn is not None:
             conn.execute("DELETE FROM ip_cache")
             conn.commit()
             conn.close()
-        print(f"✓ Gespeichert in {CONFIG_FILE} (IP-Cache geleert)")
+        lang = resolve_lang(cfg)
+        if lang == "de":
+            print(f"✓ API-Key gespeichert in {CONFIG_FILE} (IP-Cache geleert)")
+            print("  Jetzt testen: ~/.local/bin/kmail-mailmeta.py --test-ip 52.101.84.100")
+        else:
+            print(f"✓ API key saved to {CONFIG_FILE} (IP cache cleared)")
+            print("  Test now: ~/.local/bin/kmail-mailmeta.py --test-ip 52.101.84.100")
         return 0
 
     if args.clear_cache:
@@ -1770,7 +1776,11 @@ def main() -> int:
         conn.execute("DELETE FROM ip_cache")
         conn.commit()
         conn.close()
-        print(f"✓ Cache geleert: {CACHE_DB}")
+        lang = resolve_lang(cfg)
+        if lang == "de":
+            print(f"✓ Cache geleert: {CACHE_DB}")
+        else:
+            print(f"✓ Cache cleared: {CACHE_DB}")
         return 0
 
     if args.cache_stats:

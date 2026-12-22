@@ -87,36 +87,41 @@ Restart KMail and choose **View → Headers → Klarsicht**.
 
 ---
 
-## Enabling the Optional Forensics Script (`kmail-mailmeta.py`) — Works on All Linux Distros
+## Enabling the Optional Forensics Script (`kmail-mailmeta.py`) — Beginner-Friendly Guide (All Linux Distros)
 
-The Klarsicht theme works on its own right after installation. To also unlock **color country flags**, **full hop routes** (`🇺🇸 US → 🇮🇪 IE → 🇩🇪 DE`), **VPN / Tor detection**, **Post-Quantum TLS chain checks**, **DKIM key strength**, **transit time**, **foreign timezone radar**, **anti-spoofing warnings**, and **80+ mail providers**, activate the bundled script in **30 seconds**.
+The Klarsicht theme works on its own right after installation. To also unlock **color country flags**, **full hop routes** (`🇺🇸 US → 🇮🇪 IE → 🇩🇪 DE`), **VPN / Tor detection**, **Post-Quantum TLS chain checks**, **DKIM key strength**, **transit time**, **foreign timezone radar**, **anti-spoofing warnings**, and **80+ mail providers**, follow these simple steps — **no Linux expertise needed**!
 
-You do **not** need extra downloads, `pip` packages, or an API key — `kmail-mailmeta.py` is **already included in the theme folder** and uses only the Python 3 standard library.
+You do **not** need extra downloads or `pip` packages — `kmail-mailmeta.py` is **already included in the theme folder** and uses only Python 3 (pre-installed on every Linux desktop).
 
-### Fastest Way: 1 Command + 2-Click Automatic Filter Import (Recommended)
+### Step 1: Run One Command in the Terminal (10 Seconds)
 
-1. **Run this single command in Konsole / Terminal** (copy & paste — works on Ubuntu, Kubuntu, Fedora, Arch, openSUSE, Debian, Manjaro, NixOS, etc.):
+1. Open your terminal app (on KDE Plasma: press the **Super / Windows key**, type **`Konsole`**, and press **Enter**).
+2. Copy the command below, paste it into Konsole (**`Ctrl+Shift+V`** or right-click → *Paste*), and press **Enter**:
    ```bash
    bash ~/.local/share/messageviewer/themes/klarsicht/install.sh
    ```
-   *(If you cloned from GitHub instead of installing via KDE Store, simply run `./install.sh` inside the repo.)*
+   *(If you cloned from GitHub instead of installing via the KDE Store, run `./install.sh` inside the cloned folder instead.)*
 
-   This installs `~/.local/bin/kmail-mailmeta.py` and automatically generates a ready-to-import KMail filter file at **`~/klarsicht-kmail-filter.ini`** with your exact home path pre-filled.
+   **What this does:** It copies `kmail-mailmeta.py` to `~/.local/bin/` and automatically creates a ready-to-import filter file named **`klarsicht-kmail-filter.ini`** right in your Home folder — with your exact username and path already filled in.
 
-2. **Import the filter into KMail (2 clicks):**
-   - Open **Settings → Configure Filters…** *(DE: Einstellungen → Filter einrichten…)*
-   - Click **Import…** *(Importieren…)* → choose **KMail filters** *(KMail-Filter)*
-   - Select **`klarsicht-kmail-filter.ini`** in your home folder → click **OK**!
+### Step 2: Import the Filter into KMail (2 Clicks, Zero Typing)
 
-   Everything is pre-configured automatically: *Match all messages*, *Pipe Through* with your exact path, incoming + manual filtering, shortcut `Ctrl+Shift+M`, and *Stop processing here* disabled so your other mail sorting filters keep working!
+1. Open **KMail** and go to **Settings → Configure Filters…** *(German: Einstellungen → Filter einrichten…)*
+2. Click **Import…** *(Importieren…)* at the bottom → select **KMail filters** *(KMail-Filter)*.
+3. Pick the file **`klarsicht-kmail-filter.ini`** in your Home folder → click **OK**.
+4. Click **OK** again to save and close the Filters window.
 
-3. **Test immediately (2 seconds):**
-   Select any email in KMail and press **`Ctrl+Shift+M`** (or **Message → Apply Filter → Klarsicht Forensics**). Country flags, hop route, VPN/Tor badge, and delivery time appear right away!
+Everything is pre-configured automatically: *Match all messages*, *Pipe Through* with your exact path, automatic filtering on new incoming emails, manual shortcut **`Ctrl+Shift+M`**, and *Stop processing here* **unchecked** so all your existing sorting filters keep working!
+
+### Step 3: Test It Right Away (2 Seconds)
+
+- **New incoming emails** are analyzed automatically from now on.
+- **Older emails already in your inbox:** click any email (or select several) and press **`Ctrl+Shift+M`** (or **Message → Apply Filter → Klarsicht Forensics**). Country flags, hop route, network/VPN badge, and transit time appear immediately!
 
 <details>
 <summary><strong>Alternative: Create the KMail Filter Manually (Click by Click)</strong></summary>
 
-1. Copy your exact script path from a terminal:
+1. Print your exact script path in Konsole:
    ```bash
    realpath ~/.local/bin/kmail-mailmeta.py
    ```
@@ -132,19 +137,30 @@ You do **not** need extra downloads, `pip` packages, or an API key — `kmail-ma
 
 </details>
 
-> **Is it safe?** Yes — **100 % DKIM, OpenPGP & S/MIME safe**. The script never alters original headers or message body bytes; it only prepends `X-MailMeta-*` headers. Every IP is cached locally for 30 days in `~/.cache/kmail-mailmeta/cache.sqlite`, with short timeouts so KMail never hangs even offline.
+---
+
+### Step 4 (Optional, Recommended): Add a Free `ipapi.is` API Key for Deepest VPN / Tor Detection (60 Seconds)
+
+> **Do I need an API key?** **No!** Country flags, cities, ASN, full hop routes, Post-Quantum TLS, DKIM key strength, transit time, anti-spoofing, and basic VPN/Tor/Hosting detection already work **completely without an API key** (via `ip-api.com`, `ipwho.is`, and local ASN heuristics).
+
+However, if you want **maximum accuracy** for commercial VPNs (showing the exact provider like *Mullvad* or *NordVPN*), Tor exit nodes, residential proxies, and known abuser IPs, adding a **free `ipapi.is` key** takes 60 seconds — **no credit card required**, permanently free with **1,000 lookups/day** (and because every IP is cached locally for 30 days, that easily covers tens of thousands of emails):
+
+1. Open **[https://ipapi.is/app/](https://ipapi.is/app/)** in your browser and create a free account (email + password, no credit card).
+2. After signing in, open your **Dashboard / API Keys** section and copy your personal API key (a short string of letters and numbers).
+3. Open **Konsole** (Terminal), paste the command below, replace **`PASTE_YOUR_KEY_HERE`** with your copied key, and press **Enter**:
+   ```bash
+   ~/.local/bin/kmail-mailmeta.py --set-ipapi-key PASTE_YOUR_KEY_HERE
+   ```
+   *(Your key stays strictly local on your computer in `~/.config/kmail-mailmeta/config.json` and is never shared anywhere else.)*
+4. **Verify it works (optional 2-second check):**
+   ```bash
+   ~/.local/bin/kmail-mailmeta.py --test-ip 52.101.84.100
+   ```
+   If the output shows `"source": "ipapi.is"` and `"country": "Ireland"`, you're all set! Press **`Ctrl+Shift+M`** on any email in KMail to refresh it with the upgraded lookup.
+
+> **Is this script safe?** Yes — **100 % DKIM, OpenPGP & S/MIME safe**. Original headers and message body bytes are never modified; it only prepends `X-MailMeta-*` headers. Every IP is cached locally for 30 days in `~/.cache/kmail-mailmeta/cache.sqlite`, with short timeouts so KMail never freezes even without internet.
 
 *(Recommended bonus in KMail: also turn on KMail's built-in cryptographic DKIM check under **Settings → Configure KMail → Plugins → Message Viewer → DKIM Check**.)*
-
-### Optional: Even Deeper VPN / Tor Detection (Free `ipapi.is` Key)
-
-Out of the box, Klarsicht works without any API key (using `ip-api.com`, `ipwho.is`, and local VPN/Tor ASN heuristics). For deeper commercial VPN, Tor, Proxy, and Abuse detection (1,000 free lookups/day, cached locally for 30 days), get a free key at [ipapi.is](https://ipapi.is) and save it locally with one command:
-
-```bash
-~/.local/bin/kmail-mailmeta.py --set-ipapi-key YOUR_FREE_KEY
-```
-
-*(Your key stays strictly local in `~/.config/kmail-mailmeta/config.json`.)*
 
 ### CLI Options & Offline Mode
 
