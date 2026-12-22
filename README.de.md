@@ -1,6 +1,16 @@
-# Klarsicht — Forensik- & Privacy-Vorspann-Theme für KDE KMail
+<p align="center">
+  <img src="assets/klarsicht-logo.png" alt="Klarsicht — KMail Header Theme" width="220" />
+</p>
 
-**Deutsch** · **[English](README.md)**
+<h1 align="center">Klarsicht</h1>
+
+<p align="center">
+  <strong>Forensik- &amp; Privacy-Vorspann-Theme für KDE KMail</strong><br/>
+  <a href="https://store.kde.org/p/2385038/">KDE Store (1-Klick-Install)</a> ·
+  <a href="https://github.com/gerald-drissner/kmail-klarsicht/releases/latest">Aktuelles Release</a> ·
+  <strong>Deutsch</strong> ·
+  <a href="README.md">English</a>
+</p>
 
 **Klarsicht** ist ein klares, gut lesbares Vorspann-Design für **KDE KMail** (KF6 / Qt 6). Es nutzt deine **nativen KDE-Plasma-Farben und die exakt eingestellte KMail-Schriftgröße** — ohne künstlich geschrumpfte Schrift, ohne starre Fremdfarben — und macht verborgene Sicherheits-, Krypto- und Routing-Daten aus dem E-Mail-Header sofort sichtbar.
 
@@ -51,7 +61,7 @@ Passt sich anhand der KMail-Oberfläche automatisch an **Deutsch** und **Englisc
 ### Weg A: 1-Klick-Installation über den KDE Store (empfohlen)
 
 1. In KMail öffnen: **Ansicht → Vorspann → Neue Designs herunterladen…**
-2. Nach **Klarsicht** suchen und **Installieren** klicken.
+2. Nach **Klarsicht** suchen (oder direkt [store.kde.org/p/2385038](https://store.kde.org/p/2385038/)) und **Installieren** klicken.
 3. KMail neu starten → **Ansicht → Vorspann → Klarsicht**.
 
 ### Weg B: Über GitHub oder Release-Archiv

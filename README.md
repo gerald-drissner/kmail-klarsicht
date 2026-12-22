@@ -1,6 +1,16 @@
-# Klarsicht — Forensics & Privacy Header Theme for KDE KMail
+<p align="center">
+  <img src="assets/klarsicht-logo.png" alt="Klarsicht — KMail Header Theme" width="220" />
+</p>
 
-**[Deutsch](README.de.md)** · **English**
+<h1 align="center">Klarsicht</h1>
+
+<p align="center">
+  <strong>Forensics &amp; Privacy Header Theme for KDE KMail</strong><br/>
+  <a href="https://store.kde.org/p/2385038/">KDE Store (1-Click Install)</a> ·
+  <a href="https://github.com/gerald-drissner/kmail-klarsicht/releases/latest">Latest Release</a> ·
+  <a href="README.de.md">Deutsch</a> ·
+  <strong>English</strong>
+</p>
 
 **Klarsicht** *(German for "clear view")* is a clean, high-readability header theme for **KDE KMail** (KF6 / Qt 6). It uses your native **KDE Plasma colors and font size** — no hardcoded background colors, no shrunk text — and turns opaque email headers into clear security, transport, and routing signals at a glance.
 
@@ -54,7 +64,7 @@ Automatically adapts to **German** and **English** based on KMail's interface la
 ### Option A: 1-Click Install via KDE Store (Recommended)
 
 1. In KMail, open **View → Headers → Download New Themes…**
-2. Search for **Klarsicht** and click **Install**.
+2. Search for **Klarsicht** (or visit [store.kde.org/p/2385038](https://store.kde.org/p/2385038/)) and click **Install**.
 3. Restart KMail and select **View → Headers → Klarsicht**.
 
 ### Option B: Install from GitHub / Release Archive
