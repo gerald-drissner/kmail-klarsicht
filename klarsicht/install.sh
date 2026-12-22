@@ -213,19 +213,17 @@ fi
 
 echo ""
 if [ "$IS_DE" -eq 1 ]; then
-  echo "Nächste Schritte in KMail (2 Klicks):"
+  echo "Nächste Schritte in KMail (2 Klicks — auch ohne API-Key nötig!):"
   echo "  1. KMail neu starten -> Ansicht -> Vorspann -> Klarsicht"
-  echo "  2. Filter importieren:"
+  echo "  2. Filter importieren (damit KMail das Skript ausführt):"
   echo "     Einstellungen -> Filter einrichten... -> Importieren... -> KMail-Filter"
   echo "     -> Datei auswählen: $FILTER_FILE -> OK -> OK"
-  echo "  3. Sofort testen: Beliebige E-Mail markieren und Strg+Umschalt+M drücken"
-  echo "     (neue E-Mails werden ab sofort automatisch geprüft!)."
+  echo "  3. Fertig! Neue Mails laufen automatisch; ältere Mails mit Strg+Umschalt+M prüfen."
 else
-  echo "Next steps in KMail (2 clicks):"
+  echo "Next steps in KMail (2 clicks — required even without an API key!):"
   echo "  1. Restart KMail -> View -> Headers -> Klarsicht"
-  echo "  2. Import the filter:"
+  echo "  2. Import the filter (so KMail runs the script):"
   echo "     Settings -> Configure Filters... -> Import... -> KMail filters"
   echo "     -> select file: $FILTER_FILE -> OK -> OK"
-  echo "  3. Test right away: Select any email and press Ctrl+Shift+M"
-  echo "     (new incoming emails are analyzed automatically from now on!)."
+  echo "  3. Done! New emails run automatically; press Ctrl+Shift+M on older emails."
 fi

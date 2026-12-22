@@ -13,48 +13,52 @@
 
 ## Description (ready to paste on store.kde.org)
 
-Klarsicht (German for "clear view") is a clean, readable, forensics-focused header theme for KDE KMail (KF6 / Qt 6).
+Klarsicht (German for "clear view") is a header theme for KDE KMail (KF6 / Qt 6). It uses your native KDE Plasma colors and font size, reads authentication and routing signals directly from the email header, and switches automatically between English and German.
 
-It adapts natively to your KDE Plasma colors (Dark & Light) and exact KMail font size — no hardcoded background colors, no tiny unreadable text — while turning hidden email headers into clear security badges and three color-coded collapsible Details sections (pure HTML5, zero JavaScript). Automatically switches between English and German based on KMail's interface language.
+=== Setup in 3 Steps ===
 
-=== Works Immediately After 1-Click Install (No Setup Needed) ===
-- Authentication & Crypto: SPF, DKIM, DMARC (incl. X-Dmarc-Test), ARC, BIMI, TLS 1.3 / TLS 1.2 / No TLS, S/MIME (SHA-512) / OpenPGP / PGP Inline / Autocrypt.
-- Spam & Privacy Radar: SpamAssassin, Rspamd, Microsoft 365 EOP, virus scan status, Read Receipt warning, High Priority, Auto-Submitted, PHP script origin.
-- Everyday Polish: Clickable Unsubscribe pill, pure-CSS multilingual attachment counter (2 Attachments: / 2 Anhänge:), Face & X-Face avatar support, XMPP, Matrix, GitHub/GitLab, concise Mail Client badge, and 3 color-coded Details sections.
+1. INSTALL THE THEME IN KMAIL
+Open View -> Headers -> Download New Themes... (DE: Ansicht -> Vorspann -> Neue Designs herunterladen...), install Klarsicht, restart KMail, and select View -> Headers -> Klarsicht.
+(Only want the theme with SPF, DKIM, DMARC, TLS, S/MIME, OpenPGP, spam radar, and Details? Stop here — no terminal and no filter needed.)
 
-=== Optional Forensics Script — Beginner-Friendly Setup (All Linux Distros!) ===
-Want color country flags, full hop-by-hop routes (7 hops (🇺🇸 US → 🇮🇪 IE → 🇬🇧 GB → 🇩🇪 DE)), VPN / Tor / Proxy detection, Post-Quantum TLS chain checks (TLS 1.3 · PQ), DKIM key strength (RSA-2048 / Ed25519 + weak 1024-bit warning), delivery transit time, foreign sender timezones (UTC-5), anti-spoofing warnings, and 80+ mail providers / 40+ mail clients?
-
-No extra download, no pip packages, and no API key required — kmail-mailmeta.py is already bundled inside this theme (Python 3 stdlib only, 100% DKIM/OpenPGP/S/MIME safe, 30-day local SQLite cache).
-
---- Step 1: Run 1 Interactive Command in Terminal (30 Seconds) ---
-Open Konsole (press Super/Windows key, type "Konsole", press Enter), paste this line (Ctrl+Shift+V or right-click -> Paste), and press Enter:
+2. RUN THE BUNDLED SCRIPT (optional — adds country flags, full hop routes, VPN/Tor, Post-Quantum TLS & anti-spoofing)
+Open Konsole (press Super/Windows, type "Konsole", press Enter) and run:
    bash ~/.local/share/messageviewer/themes/klarsicht/install.sh
 
-What happens automatically:
-- Installs ~/.local/bin/kmail-mailmeta.py and generates klarsicht-kmail-filter.ini right in your Home folder (with your exact path pre-filled!).
-- Interactively asks if you want to add an optional free ipapi.is API key for deepest VPN / Tor / Abuse detection (1,000 free lookups/day, no credit card, cached locally 30 days):
-  * Press Enter to skip — country flags, cities, hop routes, PQ-TLS, DKIM strength, transit time, and basic VPN/Tor detection ALREADY WORK WITHOUT ANY KEY!
-  * Type "o" + Enter to open https://ipapi.is/app/ directly in your browser, create a free account, copy your API key from the Dashboard, and paste it right into Konsole — the installer saves it locally (~/.config/kmail-mailmeta/config.json) and live-tests it immediately!
+The script installs ~/.local/bin/kmail-mailmeta.py, generates ~/klarsicht-kmail-filter.ini with your local path, and asks for an optional free ipapi.is API key:
+- For deepest VPN, Tor, Proxy & Abuse detection: type "o" + Enter to open https://ipapi.is/app/ in your browser (free account, no credit card, 1,000 lookups/day), copy your key from the dashboard, and paste it into Konsole. The script saves and tests it automatically.
+- No API key? Just press Enter to skip. Country flags, cities, hop routes, Post-Quantum TLS, DKIM key strength, transit time, foreign timezones, anti-spoofing, and basic VPN/Tor detection all work without a key.
 
---- Step 2: Import the Filter into KMail (2 Clicks, Zero Typing) ---
-1. Open KMail -> Settings -> Configure Filters... (DE: Einstellungen -> Filter einrichten...)
-2. Click Import... (Importieren...) -> select "KMail filters" (KMail-Filter)
-3. Choose klarsicht-kmail-filter.ini in your Home folder -> click OK -> click OK again to save!
+3. IMPORT THE FILTER INTO KMAIL (required if you ran Step 2 — even if you skipped the API key!)
+Without the filter, KMail never runs the script.
+- Open Settings -> Configure Filters... (DE: Einstellungen -> Filter einrichten...)
+- Click Import... (Importieren...) -> select "KMail filters" (KMail-Filter)
+- Pick klarsicht-kmail-filter.ini in your Home folder -> click OK -> click OK again.
 
-(Everything is pre-filled: Match all messages, Pipe Through, incoming + manual, shortcut Ctrl+Shift+M, and "Stop processing here" disabled so your existing sorting filters keep working!)
+New incoming emails are analyzed automatically from now on. For older emails already in your inbox, select them and press Ctrl+Shift+M.
 
---- Step 3: Test Immediately ---
-New incoming emails are analyzed automatically from now on.
-For older emails already in your inbox, click any email and press Ctrl+Shift+M (or Message -> Apply Filter -> Klarsicht Forensics). Flags, hop route, VPN/Tor badge, and transit time appear immediately!
+=== What Klarsicht Shows ===
 
-(Want to add or change your free ipapi.is key later? Simply re-run install.sh, or run: ~/.local/bin/kmail-mailmeta.py --set-ipapi-key PASTE_YOUR_KEY_HERE)
+Out of the box (Step 1 only):
+- Native KDE Plasma colors (Dark & Light) and exact KMail font size — no hardcoded backgrounds, no shrunk text.
+- SPF, DKIM, DMARC (incl. X-Dmarc-Test), ARC, BIMI, TLS 1.3 / 1.2 / No TLS, S/MIME (SHA-512), OpenPGP, PGP Inline, Autocrypt.
+- SpamAssassin, Rspamd, Microsoft 365 EOP, ClamAV virus status, Read Receipt warning, High Priority, Auto-Submitted, PHP script origin.
+- Clickable Unsubscribe pill, pure-CSS attachment counter (2 Attachments: / 2 Anhänge:), Face & X-Face avatars, XMPP, Matrix, and 3 color-coded collapsible Details sections (pure HTML5, zero JavaScript).
 
---- Alternative: Manual Filter Setup in KMail ---
-1. Settings -> Configure Filters... -> New (name: Klarsicht Forensics)
-2. Filter Criteria: Match all messages (Auf alle Nachrichten anwenden)
-3. Filter Actions: Pipe Through (Durch Programm leiten) -> /home/YOUR_USER/.local/bin/kmail-mailmeta.py
-4. Advanced tab: enable incoming + manual (shortcut Ctrl+Shift+M), and UNCHECK "If this filter matches, stop processing here" -> OK.
+With the bundled filter script (Steps 2 & 3):
+- Origin country flag, city & ASN (e.g. 🇩🇪 DE · Berlin, 🇺🇸 US · Redmond).
+- Complete hop-by-hop route & country path (e.g. 7 hops (🇺🇸 US → 🇮🇪 IE → 🇬🇧 GB → 🇩🇪 DE)).
+- Network classification: VPN (provider name with ipapi.is key), Tor, Proxy, Abuse, Cloud/Hosting, Mobile, ISP.
+- Full-chain Post-Quantum TLS check (TLS 1.3 · PQ, e.g. X25519MLKEM768) and plaintext-hop warning.
+- DKIM key strength (RSA-2048 / Ed25519 + warning on weak 1024-bit or SHA-1).
+- Real delivery transit time, foreign sender timezone chip (e.g. UTC-5), anti-spoofing alert bar (forged display name, Reply-To / Return-Path mismatch), plus 80+ mail providers and 40+ mail clients.
 
-Full documentation (English & German) & source code:
+=== How It Works & Safety ===
+- Zero dependencies: kmail-mailmeta.py ships inside this theme and uses only the Python 3 standard library.
+- 100% DKIM, OpenPGP & S/MIME safe: original headers and message body bytes are never modified; only X-MailMeta-* headers are prepended.
+- Fast & offline-safe: IPs are cached locally for 30 days (~/.cache/kmail-mailmeta/cache.sqlite) with short timeouts.
+- Existing KMail sorting filters keep running ("Stop processing here" is disabled in the imported filter).
+- Any optional ipapi.is key stays strictly local in ~/.config/kmail-mailmeta/config.json.
+
+Manual filter fallback, German docs & source code:
 https://github.com/gerald-drissner/kmail-klarsicht

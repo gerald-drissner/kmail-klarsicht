@@ -2,26 +2,24 @@
 
 Author: Gerald Drißner (drissner.media) · Source: https://github.com/gerald-drissner/kmail-klarsicht · License: MIT
 
-## Beginner-Friendly Setup for the Optional Forensics Script (`kmail-mailmeta.py`)
-
-No extra download, no `pip` packages, and no API key required — works on all Linux distros (Python 3 stdlib only, 100 % DKIM/OpenPGP/S/MIME safe).
-
-### English (Interactive Setup + 2-Click Filter Import)
-1. Open **Konsole** (Terminal), paste this command (`Ctrl+Shift+V`), and press Enter:
+## Setup in 3 Steps (English)
+1. **Theme:** Restart KMail → **View → Headers → Klarsicht**. *(Stop here if you only want the theme.)*
+2. **Script (optional — flags, hop routes, VPN/Tor, PQ-TLS & anti-spoofing):**
    ```bash
    bash ~/.local/share/messageviewer/themes/klarsicht/install.sh
    ```
-   - Installs `~/.local/bin/kmail-mailmeta.py` and creates `~/klarsicht-kmail-filter.ini` with your exact home path.
-   - Interactively offers to save & live-test an optional free **`ipapi.is`** API key (type **`o` + Enter** to open `https://ipapi.is/app/` directly in your browser, paste your key, or simply press **Enter** to skip!).
-2. In KMail: **Settings → Configure Filters… → Import… → KMail filters** → select `klarsicht-kmail-filter.ini` in your Home folder → **OK** → **OK**.
-3. New emails are analyzed automatically. For existing emails, select one and press **`Ctrl+Shift+M`**!
+   Type **`o` + Enter** to get a free `ipapi.is` key in your browser, paste it, or press **Enter** to skip (keyless mode still includes flags, routes, PQ-TLS, DKIM strength, transit time & anti-spoofing).
+3. **Import filter (required after Step 2, even without an API key):**
+   KMail → **Settings → Configure Filters… → Import… → KMail filters** → select `klarsicht-kmail-filter.ini` in your Home folder → **OK** → **OK**.
+   New emails run automatically; for older emails, press **`Ctrl+Shift+M`**.
 
-### Deutsch (Interaktives Setup + 2-Klick-Filterimport)
-1. **Konsole** (Terminal) öffnen, diesen Befehl einfügen (`Strg+Umschalt+V`) und Enter drücken:
+## Einrichtung in 3 Schritten (Deutsch)
+1. **Theme:** KMail neu starten → **Ansicht → Vorspann → Klarsicht**. *(Wenn dir das reine Theme reicht, bist du schon fertig.)*
+2. **Skript (optional — Flaggen, Hop-Routen, VPN/Tor, PQ-TLS & Anti-Spoofing):**
    ```bash
    bash ~/.local/share/messageviewer/themes/klarsicht/install.sh
    ```
-   - Installiert `~/.local/bin/kmail-mailmeta.py` und erzeugt `~/klarsicht-kmail-filter.ini` mit deinem genauen Pfad.
-   - Fragt direkt interaktiv nach dem optionalen kostenlosen **`ipapi.is`**-API-Key (**`o` + Enter** öffnet `https://ipapi.is/app/` direkt im Browser, Key einfügen zum Speichern & Live-Test, oder einfach **Enter** zum Überspringen!).
-2. In KMail: **Einstellungen → Filter einrichten… → Importieren… → KMail-Filter** → `klarsicht-kmail-filter.ini` im Home-Ordner wählen → **OK** → **OK**.
-3. Neue Mails laufen ab sofort automatisch; für ältere Mails einfach eine Mail markieren und **`Strg+Umschalt+M`** drücken!
+   **`o` + Enter** öffnet `https://ipapi.is/app/` für den optionalen Gratis-Key; oder einfach **Enter** drücken (Flaggen, Routen, PQ-TLS, DKIM-Stärke, Zustellzeit & Anti-Spoofing laufen auch ohne Key).
+3. **Filter importieren (nach Schritt 2 erforderlich — auch ohne API-Key):**
+   KMail → **Einstellungen → Filter einrichten… → Importieren… → KMail-Filter** → `klarsicht-kmail-filter.ini` im Home-Ordner wählen → **OK** → **OK**.
+   Neue Mails laufen automatisch; für ältere Mails **`Strg+Umschalt+M`** drücken.
