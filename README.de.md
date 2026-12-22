@@ -84,35 +84,56 @@ Danach KMail neu starten und **Ansicht → Vorspann → Klarsicht** auswählen.
 
 ---
 
-## Optionalen Forensik-Filter (`kmail-mailmeta.py`) einbinden
+## Optionales Forensik-Skript (`kmail-mailmeta.py`) einrichten — Schritt für Schritt
 
-`kmail-mailmeta.py` liegt **direkt im Theme-Ordner** — kein zusätzlicher Download, **keine externen Python-Pakete** (reine Python-3-Standardbibliothek).
+Das Klarsicht-Theme läuft direkt nach der Installation komplett ohne Skript. Wenn du zusätzlich **farbige Länderflaggen**, **volle Hop-Routen** (`🇺🇸 US → 🇮🇪 IE → 🇩🇪 DE`), **VPN-/Tor-Erkennung**, **Post-Quanten-TLS-Prüfung**, **DKIM-Schlüsselstärke**, **Zustellzeit**, **fremde Absender-Zeitzonen**, **Anti-Spoofing-Warnungen** und **80+ Mail-Provider** nutzen möchtest, schaltest du das mitgelieferte Skript in **2 kurzen Schritten** frei.
 
-- **100 % DKIM-/OpenPGP-/S/MIME-sicher:** Original-Header und Mail-Inhalt bleiben bytegenau unverändert; neue `X-MailMeta-*`-Zeilen werden nur sauber vorangestellt.
-- **Schnell & offline-fest:** Lokaler 30-Tage-SQLite-Cache (`~/.cache/kmail-mailmeta/cache.sqlite`) und knappe Timeouts verhindern jedes Hängen.
-- **Kein API-Key nötig:** Arbeitet ab Werk mit `ip-api.com`, `ipwho.is` und lokaler VPN-/Tor-ASN-Heuristik.
+Du musst **nichts extra herunterladen**, **keine Python-Pakete (`pip`) installieren** und **keinen API-Key** anlegen — `kmail-mailmeta.py` liegt bereits fertig im Theme-Ordner und nutzt nur die Python-3-Standardbibliothek.
 
-### Einrichtung in KMail (60 Sekunden)
+### Schritt 1 — Skript ausführbar machen & genauen Pfad kopieren
 
-1. **Einstellungen → Filter einrichten → Neu**
-2. **Name:** `Klarsicht Forensik`
-3. **Filterkriterien:** *Auf alle Nachrichten anwenden*
-4. **Filteraktionen:** **Durch Programm leiten** → vollständigen Pfad eintragen:
-   - Bei KDE-Store-Installation: `/home/DEIN_USER/.local/share/messageviewer/themes/klarsicht/scripts/kmail-mailmeta.py`
-   - Bei `./install.sh`: `/home/DEIN_USER/.local/bin/kmail-mailmeta.py`
-5. **Reiter „Erweitert“:**
-   - **Auf eingehende Nachrichten anwenden** aktivieren (für automatische Prüfung aller neuen Mails).
-   - Optional **Auf manuelle Filterung anwenden** + ein Tastenkürzel (z. B. `Strg+Umschalt+M`) setzen, um auch ältere Mails per Tastendruck zu prüfen.
+Öffne ein Terminal (Konsole) und füge diese zwei Zeilen ein:
 
-*(Zusatztipp: In KMail unter **Einstellungen → KMail einrichten → Module → Nachrichtenvorschau → DKIM-Prüfung** das interne DKIM-Modul aktivieren.)*
+- **Wenn du Klarsicht über den KDE Store (1-Klick) installiert hast:**
+  ```bash
+  chmod +x ~/.local/share/messageviewer/themes/klarsicht/scripts/kmail-mailmeta.py
+  realpath ~/.local/share/messageviewer/themes/klarsicht/scripts/kmail-mailmeta.py
+  ```
+- **Wenn du Klarsicht über `./install.sh` (GitHub) installiert hast:**
+  ```bash
+  realpath ~/.local/bin/kmail-mailmeta.py
+  ```
+
+Kopiere den Pfad, den das Terminal ausgibt (z. B. `/home/alex/.local/share/messageviewer/themes/klarsicht/scripts/kmail-mailmeta.py`).
+
+### Schritt 2 — Als Filter in KMail eintragen (Klick für Klick)
+
+1. In KMail öffnen: **Einstellungen → Filter einrichten…**
+2. Unten links auf **Neu** klicken und den Filter **`Klarsicht Forensik`** nennen.
+3. Unter **Filterkriterien** wählen: **Auf alle Nachrichten anwenden**.
+4. Unter **Filteraktionen** im Auswahlmenü **Durch Programm leiten** wählen und den **kopierten Pfad** aus Schritt 1 in das Feld einfügen.
+5. Auf den Reiter **Erweitert** wechseln:
+   - **Auf eingehende Nachrichten anwenden** anhaken — alle neuen Mails werden ab sofort automatisch analysiert.
+   - **Auf manuelle Filterung anwenden** anhaken und optional ein **Tastenkürzel** (z. B. `Strg+Umschalt+M`) vergeben — damit kannst du auch ältere Mails per Tastendruck nachprüfen.
+6. Mit **OK** speichern — fertig!
+
+### Schritt 3 — Sofort testen (2 Sekunden)
+
+Klicke eine beliebige E-Mail im Posteingang an und drücke dein Tastenkürzel (oder **Nachricht → Filter anwenden → Klarsicht Forensik**). Länderflaggen, Hop-Route, Netzwerk-/VPN-Badge und Zustellzeit erscheinen sofort!
+
+> **Ist das sicher?** Ja — **100 % DKIM-, OpenPGP- und S/MIME-sicher**. Original-Header und Mail-Inhalt werden bytegenau nicht verändert; das Skript stellt lediglich eigene `X-MailMeta-*`-Header voran. Jede IP wird 30 Tage lokal in `~/.cache/kmail-mailmeta/cache.sqlite` gecacht, mit knappen Timeouts, sodass KMail auch offline nie hängt.
+
+*(Empfohlener Zusatztipp: In KMail unter **Einstellungen → KMail einrichten → Module → Nachrichtenvorschau → DKIM-Prüfung** das interne DKIM-Modul aktivieren.)*
 
 ### Optional: Noch genauere VPN-/Tor-Erkennung (kostenloser `ipapi.is`-Key)
 
-Mit einem kostenlosen Key von [ipapi.is](https://ipapi.is) (1.000 Abfragen/Tag gratis, lokal 30 Tage gecacht):
+Ab Werk funktioniert alles komplett ohne API-Key (`ip-api.com`, `ipwho.is` + lokale VPN-/Tor-Heuristik). Mit einem kostenlosen Key von [ipapi.is](https://ipapi.is) (1.000 Abfragen/Tag gratis, lokal 30 Tage gecacht) wird die VPN-/Tor-/Abuse-Erkennung noch tiefer:
 
 ```bash
-~/.local/bin/kmail-mailmeta.py --set-ipapi-key DEIN_KOSTENLOSER_KEY
+~/.local/share/messageviewer/themes/klarsicht/scripts/kmail-mailmeta.py --set-ipapi-key DEIN_KOSTENLOSER_KEY
 ```
+
+*(Bei Installation über `./install.sh` geht genauso `~/.local/bin/kmail-mailmeta.py --set-ipapi-key DEIN_KOSTENLOSER_KEY`. Der Key bleibt rein lokal in `~/.config/kmail-mailmeta/config.json`.)*
 
 ### Terminal-Befehle & Offline-Modus
 
