@@ -1,4 +1,4 @@
-# Klarsicht — KMail Header Theme (v1.0.2)
+# Klarsicht — KMail Header Theme (v1.0.3)
 
 Author: Gerald Drißner (drissner.media) · Source: https://github.com/gerald-drissner/kmail-klarsicht · License: MIT
 

@@ -407,15 +407,15 @@
           {% if "von" in ks_lh %}TLS alt{% else %}Legacy TLS{% endif %}
         </span>
         {% elif header.XMailMetaTLSStatus == "pq" %}
-        <span class="ks-pill ks-pill-teal" title="{% if 'von' in ks_lh %}Transport-Krypto: {% else %}Transport crypto: {% endif %}{{ header.XMailMetaTLS }}">
-          <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"/></svg>
+        <span class="ks-pill ks-pill-teal" title="{% if 'von' in ks_lh %}Post-Quanten-Transport-Krypto: {% else %}Post-quantum transport crypto: {% endif %}{{ header.XMailMetaTLS }}">
+          <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none"/><ellipse cx="8" cy="8" rx="6.2" ry="2.5" transform="rotate(35 8 8)"/><ellipse cx="8" cy="8" rx="6.2" ry="2.5" transform="rotate(-35 8 8)"/></svg>
           TLS 1.3 · PQ
         </span>
         {% elif header.Received %}
           {% with header.Received|lower as recv %}
             {% if "mlkem" in recv or "kyber" in recv %}
             <span class="ks-pill ks-pill-teal" title="{% if 'von' in ks_lh %}Post-Quanten-Transportverschlüsselung (TLS 1.3 + ML-KEM/Kyber){% else %}Post-quantum transport encryption (TLS 1.3 + ML-KEM/Kyber){% endif %}">
-              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"/></svg>
+              <svg class="ks-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none"/><ellipse cx="8" cy="8" rx="6.2" ry="2.5" transform="rotate(35 8 8)"/><ellipse cx="8" cy="8" rx="6.2" ry="2.5" transform="rotate(-35 8 8)"/></svg>
               TLS 1.3 · PQ
             </span>
             {% elif "tls1_3" in recv or "tlsv1.3" in recv or "tls1.3" in recv or "tls 1.3" in recv %}

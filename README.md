@@ -79,11 +79,11 @@ New emails are checked automatically from now on. For older emails already in yo
 | **Origin country flag, city & ASN** (`🇩🇪 DE · Berlin`, `🇺🇸 US · Redmond`) | — | ✓ |
 | **Full hop route & country path** (`7 hops (🇺🇸 US → 🇮🇪 IE → 🇬🇧 GB → 🇩🇪 DE)`) | Last hop only | ✓ |
 | **VPN / Tor / Proxy / Abuse / Cloud / Mobile / ISP** *(deepest with free `ipapi.is` key)* | — | ✓ |
-| **Full-chain Post-Quantum TLS** (`TLS 1.3 · PQ`, e.g. `X25519MLKEM768`) & plaintext-hop warning | Last hop only | ✓ |
+| **Post-Quantum TLS** (`TLS 1.3 · PQ` with quantum icon, e.g. `X25519MLKEM768` / `ML-KEM` / `Kyber`) & plaintext-hop warning | Last hop only | ✓ |
 | **DKIM key strength** (`RSA-2048` / `Ed25519` + weak `1024-bit` / `SHA-1` warning) | — | ✓ |
 | **Delivery transit time** & **foreign sender timezone** (`UTC-5` anti-phishing chip) | — | ✓ |
 | **Anti-Spoofing alert bar** (forged display name, `Reply-To` / `Return-Path` mismatch) | — | ✓ |
-| **80+ mail providers & 40+ mail clients** (FairEmail, SimpleLogin, GMX, WEB.DE, Spark, M365) | Basic | ✓ |
+| **80+ mail providers & 40+ clients** (Proton Mail, Tuta Mail, Posteo, Mailbox.org, Fastmail, SimpleLogin, GMX, WEB.DE, FairEmail, Spark, M365) | Basic | ✓ |
 
 ---
 
@@ -112,7 +112,7 @@ cd kmail-klarsicht
 Or from a downloaded archive:
 
 ```bash
-tar -xzf klarsicht-1.0.2.tar.gz
+tar -xzf klarsicht-1.0.3.tar.gz
 cd klarsicht
 ./install.sh
 ```

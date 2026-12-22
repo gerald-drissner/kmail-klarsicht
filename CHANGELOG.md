@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3 — 2026-12-22
+
+- **Dedicated Post-Quantum TLS Icon:** The `TLS 1.3 · PQ` badge now displays a crisp quantum/atom icon so Post-Quantum key exchanges (`X25519MLKEM768`, `ML-KEM`, `Kyber`) stand out visually from standard `TLS 1.3`.
+- **Docs:** Explicitly highlighted privacy mail providers (Proton Mail, Tuta Mail, Posteo, Mailbox.org, Fastmail, SimpleLogin) and Post-Quantum TLS detection across GitHub READMEs and the KDE Store listing.
+
 ## 1.0.2 — 2026-12-22
 
 - **Interactive `install.sh` API-Key Setup & Live Test:** Running `install.sh` now interactively offers to enter an optional free `ipapi.is` API key right in Konsole — with **`o` + Enter** to open `https://ipapi.is/app/` directly in your browser, **Enter** to skip (keyless default), automatic preservation of existing keys on upgrades, and an immediate live verification check. Supports `--non-interactive` / `-y` for unattended runs.

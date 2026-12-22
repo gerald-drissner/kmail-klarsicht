@@ -76,11 +76,11 @@ Neue E-Mails laufen ab sofort automatisch durch das Skript. Für ältere Mails i
 | **Origin-Landesflagge, Stadt & ASN** (`🇩🇪 DE · Berlin`, `🇦🇹 AT · Wien`) | — | ✓ |
 | **Volle Hop-Route & Länder-Reiseweg** (`7 Stationen (🇺🇸 US → 🇮🇪 IE → 🇬🇧 GB → 🇩🇪 DE)`) | Nur letzter Hop | ✓ |
 | **VPN / Tor / Proxy / Abuse / Cloud / Mobilfunk / ISP** *(am tiefsten mit kostenlosem `ipapi.is`-Key)* | — | ✓ |
-| **Post-Quanten-TLS-Check über alle Hops** (`TLS 1.3 · PQ`, z. B. `X25519MLKEM768`) & Klartext-Warnung | Nur letzter Hop | ✓ |
+| **Post-Quanten-TLS** (`TLS 1.3 · PQ` mit Quanten-Symbol, z. B. `X25519MLKEM768` / `ML-KEM` / `Kyber`) & Klartext-Warnung | Nur letzter Hop | ✓ |
 | **DKIM-Schlüsselstärke** (`RSA-2048` / `Ed25519` + Warnung bei `1024-Bit` / `SHA-1`) | — | ✓ |
 | **Echte Zustellzeit** & **fremde Absender-Zeitzone** (`UTC-5` Anti-Phishing-Chip) | — | ✓ |
 | **Anti-Spoofing-Warnleiste** (fremde Adresse im Namen, abweichende `Reply-To`/`Return-Path`-Domain) | — | ✓ |
-| **80+ Mail-Provider & 40+ Mail-Clients** (FairEmail, SimpleLogin, GMX, WEB.DE, Spark, M365) | Basis | ✓ |
+| **80+ Mail-Provider & 40+ Clients** (Proton Mail, Tuta Mail, Posteo, Mailbox.org, Fastmail, SimpleLogin, GMX, WEB.DE, FairEmail, Spark, M365) | Basis | ✓ |
 
 ---
 
@@ -109,7 +109,7 @@ cd kmail-klarsicht
 Oder aus dem heruntergeladenen Archiv:
 
 ```bash
-tar -xzf klarsicht-1.0.2.tar.gz
+tar -xzf klarsicht-1.0.3.tar.gz
 cd klarsicht
 ./install.sh
 ```

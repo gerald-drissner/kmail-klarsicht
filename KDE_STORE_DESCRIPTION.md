@@ -2,12 +2,12 @@
 
 **Category:** `KMail Header Theme`
 **Name:** `Klarsicht`
-**Version:** `1.0.2`
+**Version:** `1.0.3`
 **License:** `MIT`
 **Author:** `Gerald Drißner (drissner.media)`
 **Source / GitHub URL:** `https://github.com/gerald-drissner/kmail-klarsicht`
 **Live KDE Store URL:** `https://store.kde.org/p/2385038/`
-**Upload File:** `dist/klarsicht-1.0.2.tar.gz`
+**Upload File:** `dist/klarsicht-1.0.3.tar.gz`
 
 ---
 
@@ -49,9 +49,10 @@ With the bundled filter script (Steps 2 & 3):
 - Origin country flag, city & ASN (e.g. 🇩🇪 DE · Berlin, 🇺🇸 US · Redmond).
 - Complete hop-by-hop route & country path (e.g. 7 hops (🇺🇸 US → 🇮🇪 IE → 🇬🇧 GB → 🇩🇪 DE)).
 - Network classification: VPN (provider name with ipapi.is key), Tor, Proxy, Abuse, Cloud/Hosting, Mobile, ISP.
-- Full-chain Post-Quantum TLS check (TLS 1.3 · PQ, e.g. X25519MLKEM768) and plaintext-hop warning.
+- Full-chain Post-Quantum TLS detection (TLS 1.3 · PQ badge with quantum icon for X25519MLKEM768 / ML-KEM / Kyber) and plaintext-hop warning.
 - DKIM key strength (RSA-2048 / Ed25519 + warning on weak 1024-bit or SHA-1).
-- Real delivery transit time, foreign sender timezone chip (e.g. UTC-5), anti-spoofing alert bar (forged display name, Reply-To / Return-Path mismatch), plus 80+ mail providers and 40+ mail clients.
+- Real delivery transit time, foreign sender timezone chip (e.g. UTC-5), and anti-spoofing alert bar (forged display name, Reply-To / Return-Path mismatch).
+- 80+ mail providers & 40+ mail clients — including Proton Mail, Tuta Mail (Tutanota), Posteo, Mailbox.org, Fastmail, SimpleLogin, addy.io, GMX, WEB.DE, FairEmail, Spark, Apple Mail, and Microsoft 365.
 
 === How It Works & Safety ===
 - Zero dependencies: kmail-mailmeta.py ships inside this theme and uses only the Python 3 standard library.
