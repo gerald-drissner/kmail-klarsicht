@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 — 2026-12-22
+
+- **Interactive `install.sh` API-Key Setup & Live Test:** Running `install.sh` now interactively offers to enter an optional free `ipapi.is` API key right in Konsole — with **`o` + Enter** to open `https://ipapi.is/app/` directly in your browser, **Enter** to skip (keyless default), automatic preservation of existing keys on upgrades, and an immediate live verification check. Supports `--non-interactive` / `-y` for unattended runs.
+- **Bilingual CLI Messages:** Localized `--set-ipapi-key` and `--clear-cache` confirmations in `kmail-mailmeta.py` (DE/EN) and automatically strips accidental quotes around pasted keys.
+
 ## 1.0.1 — 2026-12-22
 
 - **2-Click KMail Filter Import (`--export-filter`):** Added `kmail-mailmeta.py --export-filter` and updated `install.sh` to automatically generate a personalized, ready-to-import `~/klarsicht-kmail-filter.ini` (with exact `$HOME` path, `Match all messages`, `Pipe Through`, `StopProcessingHere=false` so existing filters keep running, incoming + manual filtering, and `Ctrl+Shift+M` shortcut).

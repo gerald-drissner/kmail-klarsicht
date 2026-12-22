@@ -78,7 +78,7 @@ cd kmail-klarsicht
 Or from a downloaded release tarball:
 
 ```bash
-tar -xzf klarsicht-1.0.1.tar.gz
+tar -xzf klarsicht-1.0.2.tar.gz
 cd klarsicht
 ./install.sh
 ```
@@ -102,7 +102,9 @@ You do **not** need extra downloads or `pip` packages — `kmail-mailmeta.py` is
    ```
    *(If you cloned from GitHub instead of installing via the KDE Store, run `./install.sh` inside the cloned folder instead.)*
 
-   **What this does:** It copies `kmail-mailmeta.py` to `~/.local/bin/` and automatically creates a ready-to-import filter file named **`klarsicht-kmail-filter.ini`** right in your Home folder — with your exact username and path already filled in.
+   **What this does:**
+   - Installs `~/.local/bin/kmail-mailmeta.py` and creates a ready-to-import filter file named **`klarsicht-kmail-filter.ini`** right in your Home folder (with your exact path pre-filled).
+   - **Interactively asks for an optional free `ipapi.is` API key** right in the terminal: press **Enter** to skip (everything already works without a key!), type **`o` + Enter** to open `https://ipapi.is/app/` directly in your browser, or paste your key to save and live-test it automatically! *(Pass `--non-interactive` to skip the prompt.)*
 
 ### Step 2: Import the Filter into KMail (2 Clicks, Zero Typing)
 
@@ -145,14 +147,15 @@ Everything is pre-configured automatically: *Match all messages*, *Pipe Through*
 
 However, if you want **maximum accuracy** for commercial VPNs (showing the exact provider like *Mullvad* or *NordVPN*), Tor exit nodes, residential proxies, and known abuser IPs, adding a **free `ipapi.is` key** takes 60 seconds — **no credit card required**, permanently free with **1,000 lookups/day** (and because every IP is cached locally for 30 days, that easily covers tens of thousands of emails):
 
-1. Open **[https://ipapi.is/app/](https://ipapi.is/app/)** in your browser and create a free account (email + password, no credit card).
+1. Open **[https://ipapi.is/app/](https://ipapi.is/app/)** in your browser (or simply type **`o` + Enter** when `install.sh` asks!) and create a free account (email + password, no credit card).
 2. After signing in, open your **Dashboard / API Keys** section and copy your personal API key (a short string of letters and numbers).
-3. Open **Konsole** (Terminal), paste the command below, replace **`PASTE_YOUR_KEY_HERE`** with your copied key, and press **Enter**:
+3. Paste your key directly into the **`install.sh`** prompt — it saves the key locally and runs an automatic live verification right away!
+   *(Or add/change it anytime later via terminal:)*
    ```bash
    ~/.local/bin/kmail-mailmeta.py --set-ipapi-key PASTE_YOUR_KEY_HERE
    ```
    *(Your key stays strictly local on your computer in `~/.config/kmail-mailmeta/config.json` and is never shared anywhere else.)*
-4. **Verify it works (optional 2-second check):**
+4. **Verify anytime (optional 2-second check):**
    ```bash
    ~/.local/bin/kmail-mailmeta.py --test-ip 52.101.84.100
    ```

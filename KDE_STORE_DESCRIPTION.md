@@ -2,12 +2,12 @@
 
 **Category:** `KMail Header Theme`
 **Name:** `Klarsicht`
-**Version:** `1.0.1`
+**Version:** `1.0.2`
 **License:** `MIT`
 **Author:** `Gerald Drißner (drissner.media)`
 **Source / GitHub URL:** `https://github.com/gerald-drissner/kmail-klarsicht`
 **Live KDE Store URL:** `https://store.kde.org/p/2385038/`
-**Upload File:** `dist/klarsicht-1.0.1.tar.gz`
+**Upload File:** `dist/klarsicht-1.0.2.tar.gz`
 
 ---
 
@@ -27,11 +27,15 @@ Want color country flags, full hop-by-hop routes (7 hops (🇺🇸 US → 🇮�
 
 No extra download, no pip packages, and no API key required — kmail-mailmeta.py is already bundled inside this theme (Python 3 stdlib only, 100% DKIM/OpenPGP/S/MIME safe, 30-day local SQLite cache).
 
---- Step 1: Run 1 Command in Terminal (10 Seconds) ---
+--- Step 1: Run 1 Interactive Command in Terminal (30 Seconds) ---
 Open Konsole (press Super/Windows key, type "Konsole", press Enter), paste this line (Ctrl+Shift+V or right-click -> Paste), and press Enter:
    bash ~/.local/share/messageviewer/themes/klarsicht/install.sh
 
-This installs ~/.local/bin/kmail-mailmeta.py and automatically creates a ready-to-import filter file named klarsicht-kmail-filter.ini right in your Home folder (with your exact path pre-filled!).
+What happens automatically:
+- Installs ~/.local/bin/kmail-mailmeta.py and generates klarsicht-kmail-filter.ini right in your Home folder (with your exact path pre-filled!).
+- Interactively asks if you want to add an optional free ipapi.is API key for deepest VPN / Tor / Abuse detection (1,000 free lookups/day, no credit card, cached locally 30 days):
+  * Press Enter to skip — country flags, cities, hop routes, PQ-TLS, DKIM strength, transit time, and basic VPN/Tor detection ALREADY WORK WITHOUT ANY KEY!
+  * Type "o" + Enter to open https://ipapi.is/app/ directly in your browser, create a free account, copy your API key from the Dashboard, and paste it right into Konsole — the installer saves it locally (~/.config/kmail-mailmeta/config.json) and live-tests it immediately!
 
 --- Step 2: Import the Filter into KMail (2 Clicks, Zero Typing) ---
 1. Open KMail -> Settings -> Configure Filters... (DE: Einstellungen -> Filter einrichten...)
@@ -44,16 +48,7 @@ This installs ~/.local/bin/kmail-mailmeta.py and automatically creates a ready-t
 New incoming emails are analyzed automatically from now on.
 For older emails already in your inbox, click any email and press Ctrl+Shift+M (or Message -> Apply Filter -> Klarsicht Forensics). Flags, hop route, VPN/Tor badge, and transit time appear immediately!
 
---- Step 4 (Optional, Recommended): Free ipapi.is API Key for Best VPN / Tor Detection (60 Seconds) ---
-Country flags, cities, hop routes, PQ-TLS, DKIM strength, transit time, and basic VPN/Tor detection ALREADY WORK WITHOUT ANY API KEY!
-Want the deepest commercial VPN (exact provider like Mullvad/NordVPN), Tor exit-node, Proxy, and Abuse detection? Get a permanently free key (1,000 lookups/day, no credit card, cached locally 30 days):
-1. Open https://ipapi.is/app/ in your browser and create a free account.
-2. Log in, go to Dashboard / API Keys, and copy your API key.
-3. In Konsole, paste this command (replace PASTE_YOUR_KEY_HERE with your copied key) and press Enter:
-   ~/.local/bin/kmail-mailmeta.py --set-ipapi-key PASTE_YOUR_KEY_HERE
-4. Optional 2-second test:
-   ~/.local/bin/kmail-mailmeta.py --test-ip 52.101.84.100
-   (If you see "source": "ipapi.is" and "country": "Ireland", it works! Your key stays strictly local in ~/.config/kmail-mailmeta/config.json.)
+(Want to add or change your free ipapi.is key later? Simply re-run install.sh, or run: ~/.local/bin/kmail-mailmeta.py --set-ipapi-key PASTE_YOUR_KEY_HERE)
 
 --- Alternative: Manual Filter Setup in KMail ---
 1. Settings -> Configure Filters... -> New (name: Klarsicht Forensics)
